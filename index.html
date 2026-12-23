@@ -1,30 +1,11 @@
 
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YouMeArtista — Books, Design & Data Visualization</title>
-<meta name="description" content="Explore books, guided journals, notebooks, data visualization and graphic design by YouMeArtista.">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<link rel="canonical" href="https://youmeartista.com/en/">
-<link rel="alternate" hreflang="en" href="https://youmeartista.com/en/">
-<link rel="alternate" hreflang="ko" href="https://youmeartista.com/ko/">
-<link rel="alternate" hreflang="vi" href="https://youmeartista.com/vi/">
-<link rel="alternate" hreflang="x-default" href="https://youmeartista.com/en/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="YouMeArtista">
-<meta property="og:title" content="YouMeArtista — Books, Design & Data Visualization">
-<meta property="og:description" content="Explore books, guided journals, notebooks, data visualization and graphic design by YouMeArtista.">
-<meta property="og:url" content="https://youmeartista.com/en/">
-<meta property="og:image" content="https://youmeartista.com/media/profile.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="YouMeArtista — Books, Design & Data Visualization">
-<meta name="twitter:description" content="Explore books, guided journals, notebooks, data visualization and graphic design by YouMeArtista.">
-<meta name="twitter:image" content="https://youmeartista.com/media/profile.png">
-<meta name="theme-color" content="#000000">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<title>youmeartista | Books, data visualization and design by YouMe</title>
+<meta name="description" content="Portfolio of YouMe: books, guided journals, notebooks, data visualizations, graphic design and a blog.">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800&family=Noto+Sans+KR:wght@300;500;800&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#f0389a;--gold:#f8ca38;--mute:#a8a8a8;--line:#2a2a2a;color-scheme:dark}
-*{box-sizing:border-box}.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:12px;top:12px;z-index:999;background:#fff;color:#000;padding:8px 12px}
+*{box-sizing:border-box}
 body{margin:0;background:#000;color:#fff;font:300 15px/1.7 Montserrat,"Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 .w{width:100%;max-width:1600px;margin:auto;padding-left:clamp(18px,4vw,64px);padding-right:clamp(18px,4vw,64px)}
 a{color:inherit;text-decoration:none}a:hover{color:var(--pink)}:focus-visible{outline:2px solid var(--pink);outline-offset:2px}img{max-width:100%}
@@ -66,8 +47,7 @@ footer{display:flex;justify-content:center;gap:28px;border-top:1px solid var(--l
 footer a{width:22px;height:22px;background:#fff;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}footer a:hover{background:var(--pink)}
 #top{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;background:var(--pink);color:#000;font-size:18px}
 </style></head><body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="w"><a class="logo" href="/en/" aria-label="YouMeArtista home">youmeartista</a><nav id="nav"></nav><div id="lang"></div></header>
+<header class="w"><a class="logo" href="#home">youmeartista</a><nav id="nav"></nav><div id="lang"></div></header>
 <main class="w" id="main"></main>
 <footer class="w" id="foot"></footer>
 <button id="top" aria-label="Back to top" hidden>↑</button>
@@ -79,8 +59,8 @@ en:{nav:['Books','Data Viz','Design','Blog','About'],books:'Books',journals:'Jou
 ko:{nav:['도서','데이터','디자인','블로그','소개'],books:'도서',journals:'저널',notebooks:'노트',dataviz:'데이터 시각화',design:'디자인',blog:'블로그',one:'단행본',all:'전체 보기',less:'접기',back:'뒤로',visit:'방문',buy:'Amazon',set:'함께 보는 구성',none:'준비 중',hi:'안녕하세요, YouMe입니다',edu:'학력',th:'논문',any:'전체'},
 vi:{nav:['Sách','Data Viz','Thiết kế','Blog','Về mình'],books:'Sách',journals:'Journal',notebooks:'Notebook',dataviz:'Data Visualization',design:'Thiết kế',blog:'Blog',one:'Sách riêng',all:'Xem tất cả',less:'Thu gọn',back:'Quay lại',visit:'Xem web',buy:'Amazon',set:'Đi kèm cuốn này',none:'Sắp ra mắt',hi:'Xin chào, mình là YouMe',edu:'Học vấn',th:'Luận văn',any:'Tất cả'}};
 let L='en',D={},open={},slide=0,heroTimer=null;
-// Keep image URLs stable so the browser can reuse its HTTP cache.
-const imgSrc=p=>p||'';
+const ASSET_VERSION=Date.now();
+const imgSrc=p=>{if(!p)return '';const u=new URL(p,location.href);u.searchParams.set('v',ASSET_VERSION);return u.href};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const x=(o,k)=>o[k+'_'+L]||o[k+'_en']||o[k]||'';
@@ -89,73 +69,48 @@ const plain=s=>md(s).replace(/<[^>]*>/g,' ');
 const arr=k=>Array.isArray(D[k])?D[k]:[];
 const key=s=>String(s||'').trim().toLowerCase();
 const items=k=>arr(k).map((o,i)=>({...o,i,k}));
-const slugify=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9가-힣]+/g,'-').replace(/^-+|-+$/g,'')||'untitled';
-const itemSlug=o=>slugify(o.slug||o.title_en||o.title||o.title_ko||o.title_vi||`${o.k}-${o.i+1}`);
-const itemPath=o=>{const section=o.k==='dataviz'?'data':o.k;return `/${L}/${section}/${itemSlug(o)}/`;};
-const pagePath=p=>`/${L}/${p==='home'?'':p+'/'}`;
-const routeState=()=>{const parts=location.pathname.split('/').filter(Boolean);const lang=['en','ko','vi'].includes(parts[0])?parts[0]:'en';const p=parts[1]||'home',slug=parts[2]||'';let k=p==='data'?'dataviz':p;
- if(slug){const found=items(k).find(o=>itemSlug(o)===slug);if(found)return {lang,p:'item',k,index:found.i,item:found};}
- const legacy=location.hash.slice(1).split('/');if(location.pathname==='/'&&legacy[0]){if(legacy[0]==='item'){const o=items(legacy[1])[+legacy[2]];if(o)return {lang,p:'item',k:o.k,index:o.i,item:o,legacy:true};}return {lang,p:legacy[0],legacy:true};}
- return {lang,p,category:new URLSearchParams(location.search).get('category')||''};};
-const changeLanguagePath=lang=>{const u=new URL(location.href);const parts=u.pathname.split('/').filter(Boolean);if(parts.length)parts[0]=lang;else parts.push(lang);u.pathname='/'+parts.join('/')+'/';return u.pathname+u.search;};
-const setMeta=(selector,attr,value)=>{let el=document.querySelector(selector);if(!el){el=document.createElement(selector.startsWith('meta')?'meta':'link');const m=selector.match(/\[(name|property|rel)=['"]?([^'"]+)['"]?\]/);if(m)el.setAttribute(m[1],m[2]);document.head.appendChild(el);}el.setAttribute(attr,value);};
-function updateSeo(route){const lang=route.lang||L;const labels={en:{home:'Books, Design & Data Visualization',books:'Books & Journals',data:'Data Visualization',design:'Graphic Design Projects',blog:'Blog',about:'About YouMe'},ko:{home:'도서, 디자인 및 데이터 시각화',books:'도서와 저널',data:'데이터 시각화',design:'그래픽 디자인 프로젝트',blog:'블로그',about:'YouMe 소개'},vi:{home:'Sách, Thiết kế & Trực quan hóa dữ liệu',books:'Sách và Journal',data:'Trực quan hóa dữ liệu',design:'Dự án thiết kế đồ họa',blog:'Blog',about:'Về YouMe'}};
- const o=route.item;const title=o?(x(o,'title')||o.title||'YouMeArtista'):`YouMeArtista — ${(labels[lang]||labels.en)[route.p==='item'?'home':route.p]||labels[lang].home}`;
- const raw=o?(o['seo_description_'+lang]||o.seo_description||x(o,'desc')||x(o,'body')||''):((labels[lang]||labels.en)[route.p]||labels[lang].home);
- const desc=String(raw).replace(/<[^>]+>/g,' ').replace(/[#*_`>]/g,' ').replace(/\s+/g,' ').trim().slice(0,160)||'Books, journals, data visualization and graphic design by YouMeArtista.';
- const canonical='https://youmeartista.com'+(location.pathname==='/'?'/en/':location.pathname);
- document.title=title+' | YouMeArtista';document.documentElement.lang=lang;
- setMeta('meta[name="description"]','content',desc);setMeta('link[rel="canonical"]','href',canonical);
- setMeta('meta[property="og:title"]','content',document.title);setMeta('meta[property="og:description"]','content',desc);setMeta('meta[property="og:url"]','content',canonical);
- setMeta('meta[name="twitter:title"]','content',document.title);setMeta('meta[name="twitter:description"]','content',desc);
- const image=o?(o.images||[])[0]||o.image||'media/profile.png':'media/profile.png';const imageUrl=new URL(image,location.origin+'/').href;setMeta('meta[property="og:image"]','content',imageUrl);setMeta('meta[name="twitter:image"]','content',imageUrl);
- const alternates=[['en','en'],['ko','ko'],['vi','vi']];document.querySelectorAll('link[data-hreflang]').forEach(e=>e.remove());alternates.forEach(([h])=>{const a=document.createElement('link');a.rel='alternate';a.hreflang=h;a.href='https://youmeartista.com'+location.pathname.replace(/^\/(en|ko|vi)(?=\/)/,'/'+h);a.dataset.hreflang='1';document.head.appendChild(a)});
- let ld=document.getElementById('seo-jsonld');if(!ld){ld=document.createElement('script');ld.id='seo-jsonld';ld.type='application/ld+json';document.head.appendChild(ld)}
- const graph=[{'@context':'https://schema.org','@type':'WebSite','name':'YouMeArtista','url':'https://youmeartista.com/','inLanguage':lang},{'@context':'https://schema.org','@type':'Person','name':'YouMe','url':'https://youmeartista.com/','sameAs':['https://www.amazon.com/author/youmeartista','https://pinterest.com/youmeartista/','https://www.youtube.com/@youmeartista','https://www.instagram.com/youme.artista/']}];
- if(o){graph.push({'@context':'https://schema.org','@type':route.k==='books'?'Book':route.k==='blog'?'BlogPosting':'CreativeWork','name':title,'description':desc,'url':canonical,'image':imageUrl,'inLanguage':lang,...(o.date?{'datePublished':o.date}:{}),...(o.link?{'sameAs':o.link}:{})})}ld.textContent=JSON.stringify(graph);
-}
-
 const pics=o=>{const a=[].concat(o.images||[],o.image||[],o.gallery||[]).filter(Boolean);if(o.k=='books'||o.k=='journals'||o.k=='notebooks')return a.slice(0,5);if(o.k=='blog')return a.slice(0,3);if(o.k=='design')return a;return a.slice(0,3)};
 const meta=o=>[o.date,o.category].filter(Boolean).join(', ');
-const card=o=>`<a href="${itemPath(o)}">${pics(o)[0]?`<img class="th" src="${esc(imgSrc(pics(o)[0]))}" alt="${esc(x(o,'title'))}" loading="lazy" decoding="async">`:'<div class="th"></div>'}<h3>${esc(x(o,'title'))}</h3><p class="m clamp">${o.k=='blog'?esc(meta(o)):plain(x(o,'desc'))}</p></a>`;
+const card=o=>`<a href="#item/${o.k}/${o.i}">${pics(o)[0]?`<img class="th" src="${esc(imgSrc(pics(o)[0]))}" alt="${esc(x(o,'title'))}" loading="lazy">`:'<div class="th"></div>'}<h3>${esc(x(o,'title'))}</h3><p class="m clamp">${o.k=='blog'?esc(meta(o)):plain(x(o,'desc'))}</p></a>`;
 function row(id,label,list,more){const t=T[L],a=open[id],tall=/^(books|journals|notebooks)/.test(id);
-return `<div class="bar"><h3>${esc(label)}</h3><div class="ctl">${a?'':`<button data-go="-1" data-r="${id}" aria-label="Previous">‹</button><button data-go="1" data-r="${id}" aria-label="Next">›</button>`}${more?`<a href="${pagePath(more)}">${t.all}</a>`:`<button data-all="${id}">${a?t.less:t.all}</button>`}</div></div><div id="r-${id}" class="row ${tall?'tall':'wide'} ${a?'all':''}">${list.map(card).join('')}</div>`}
+return `<div class="bar"><h3>${esc(label)}</h3><div class="ctl">${a?'':`<button data-go="-1" data-r="${id}" aria-label="Previous">‹</button><button data-go="1" data-r="${id}" aria-label="Next">›</button>`}${more?`<a href="#${more}">${t.all}</a>`:`<button data-all="${id}">${a?t.less:t.all}</button>`}</div></div><div id="r-${id}" class="row ${tall?'tall':'wide'} ${a?'all':''}">${list.map(card).join('')}</div>`}
 function shelf(k){const list=items(k),g={};list.forEach(o=>(g[key(o.series)]=g[key(o.series)]||[]).push(o));
 const names=Object.keys(g).filter(Boolean);let h=names.map((n,j)=>row(k+j,g[n][0].series.trim(),g[n].sort((a,b)=>(+a.number||99)-(+b.number||99)))).join('');
 if(g[''])h+=row(k+'x',T[L].one,g['']);return `<section id="s-${k}"><h2>${T[L][k]}</h2>${h||`<p class="m">${T[L].none}</p>`}</section>`}
 const posts=()=>items('blog').sort((a,b)=>String(b.date||'').localeCompare(a.date||''));
-function gallery(o){const images=pics(o);if(!images.length)return '<div class="pics"></div>';return `<div class="pics"><img class="gallery-main" id="gallery-main" src="${esc(imgSrc(images[0]))}" alt="${esc(x(o,'title'))}" loading="eager" fetchpriority="high" decoding="async">${images.length>1?`<div class="gallery-thumbs" aria-label="Image gallery">${images.slice(1,5).map((p,j)=>`<button class="gallery-thumb" type="button" data-gallery="${j+1}" aria-label="Show image ${j+2}" aria-pressed="false"><img src="${esc(imgSrc(p))}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`:''}</div>`}
-function blogGallery(o){const images=pics(o);return images.length?`<div class="blog-gallery">${images.map((p,j)=>`<img src="${esc(imgSrc(p))}" alt="${esc(x(o,'title')||'Blog image')} ${j+1}" loading="lazy" decoding="async">`).join('')}</div>`:''}
-function designContent(o){const blocks=Array.isArray(o.content_blocks)?o.content_blocks:[];if(blocks.length)return `<div class="design-content">${blocks.map(b=>{const type=b.block_type||'text',text=x(b,'text'),images=[].concat(b.images||b.image||[]).filter(Boolean);return `<section class="design-block">${type==='image'?'':(text?`<div class="rich">${md(text)}</div>`:'')}${type==='image'&&images.length?`<div class="design-block-images ${images.length>1?'multiple':''}">${images.map((p,j)=>`<img src="${esc(imgSrc(p))}" alt="${esc(x(o,'title'))} – image ${j+1}" loading="lazy" decoding="async">`).join('')}</div>`:''}</section>`}).join('')}</div>`;const legacyText=x(o,'desc'),legacyImages=pics(o);return `<div class="design-content">${legacyText?`<section class="design-block rich">${md(legacyText)}</section>`:''}${legacyImages.length?`<section class="design-block design-block-images">${legacyImages.map((p,j)=>`<img src="${esc(imgSrc(p))}" alt="${esc(x(o,'title'))} – image ${j+1}" loading="lazy" decoding="async">`).join('')}</section>`:''}</div>`}
-function detail(k,i){const t=T[L],o=items(k)[i];if(!o)return `<p>${t.none}</p>`;const back=`<button class="btn" data-back>← ${t.back}</button>`;if(k=='blog')return `${back}<article class="body blog-body"><h1>${esc(x(o,'title'))}</h1><p class="m">${esc(meta(o))}</p>${blogGallery(o)}${md(x(o,'body'))}</article>`;if(k=='design'){const link=o.link?`<p><a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener">${t.visit} ↗</a></p>`:'';return `${back}<h1>${esc(x(o,'title'))}</h1>${designContent(o)}${link}`;}const set=o.series&&o.number?['books','journals','notebooks'].filter(a=>a!=k).flatMap(items).filter(a=>key(a.series)==key(o.series)&&a.number==o.number):[];const link=o.link?`<p><a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener">${k=='dataviz'?t.visit:t.buy} ↗</a></p>`:'';return `${back}<div class="detail">${gallery(o)}<div><h1>${esc(x(o,'title'))}</h1>${o.series?`<p class="m">${esc(o.series)}${o.number?', Book '+esc(o.number):''}</p>`:''}<div class="rich">${md(x(o,'desc'))}</div><div class="tags">${String(o.keywords||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('')}</div>${link}${set.length?`<h2>${t.set}</h2><div class="row tall" style="margin-top:12px">${set.map(card).join('')}</div>`:''}</div></div>`}
-function heroHTML(){let top=['books','journals','notebooks'].flatMap(items).filter(o=>o.home);if(!top.length)top=['books','journals'].flatMap(k=>items(k).slice(0,1));const n=top.length,o=n?top[((slide%n)+n)%n]:null;return o?`<div class="hero" id="home-hero"><div><h1>${esc(x(o,'title'))}</h1><p class="m clamp">${plain(x(o,'desc'))}</p><p><a class="btn" href="${itemPath(o)}">→</a></p>${n>1?`<div class="ctl"><button data-slide="-1" aria-label="Previous">‹</button><button data-slide="1" aria-label="Next">›</button></div>`:''}</div>${pics(o)[0]?`<a class="shot" href="${itemPath(o)}"><img src="${esc(imgSrc(pics(o)[0]))}" alt="${esc(x(o,'title'))}" loading="eager" fetchpriority="high" decoding="async"></a>`:''}</div>`:''}
-function render(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}const route=routeState();L=route.lang;const t=T[L],p=route.p,a=route.k||route.category,b=route.index,cur=p=='item'?({journals:'books',notebooks:'books',dataviz:'data'}[a]||a):p;
-
-$('nav').innerHTML=N.map((n,j)=>`<a href="${pagePath(n)}" ${n==cur?'aria-current="page"':''}>${t.nav[j]}</a>`).join('');
+function gallery(o){const images=pics(o);if(!images.length)return '<div class="pics"></div>';return `<div class="pics"><img class="gallery-main" id="gallery-main" src="${esc(imgSrc(images[0]))}" alt="${esc(x(o,'title'))}">${images.length>1?`<div class="gallery-thumbs" aria-label="Image gallery">${images.slice(1,5).map((p,j)=>`<button class="gallery-thumb" type="button" data-gallery="${j+1}" aria-label="Show image ${j+2}" aria-pressed="false"><img src="${esc(imgSrc(p))}" alt=""></button>`).join('')}</div>`:''}</div>`}
+function blogGallery(o){const images=pics(o);return images.length?`<div class="blog-gallery">${images.map((p,j)=>`<img src="${esc(imgSrc(p))}" alt="${esc(o.title||'Blog image')} ${j+1}" loading="lazy">`).join('')}</div>`:''}
+function designContent(o){const blocks=Array.isArray(o.content_blocks)?o.content_blocks:[];if(blocks.length)return `<div class="design-content">${blocks.map(b=>{const type=b.block_type||'text',text=x(b,'text'),images=[].concat(b.images||b.image||[]).filter(Boolean);return `<section class="design-block">${type==='image'?'':(text?`<div class="rich">${md(text)}</div>`:'')}${type==='image'&&images.length?`<div class="design-block-images ${images.length>1?'multiple':''}">${images.map((p,j)=>`<img src="${esc(imgSrc(p))}" alt="${esc(x(o,'title'))} – image ${j+1}" loading="lazy">`).join('')}</div>`:''}</section>`}).join('')}</div>`;const legacyText=x(o,'desc'),legacyImages=pics(o);return `<div class="design-content">${legacyText?`<section class="design-block rich">${md(legacyText)}</section>`:''}${legacyImages.length?`<section class="design-block design-block-images">${legacyImages.map((p,j)=>`<img src="${esc(imgSrc(p))}" alt="${esc(x(o,'title'))} – image ${j+1}" loading="lazy">`).join('')}</section>`:''}</div>`}
+function detail(k,i){const t=T[L],o=items(k)[i];if(!o)return `<p>${t.none}</p>`;const back=`<button class="btn" data-back>← ${t.back}</button>`;if(k=='blog')return `${back}<article class="body blog-body"><h1>${esc(o.title)}</h1><p class="m">${esc(meta(o))}</p>${blogGallery(o)}${md(o.body)}</article>`;if(k=='design'){const link=o.link?`<p><a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener">${t.visit} ↗</a></p>`:'';return `${back}<h1>${esc(x(o,'title'))}</h1>${designContent(o)}${link}`;}const set=o.series&&o.number?['books','journals','notebooks'].filter(a=>a!=k).flatMap(items).filter(a=>key(a.series)==key(o.series)&&a.number==o.number):[];const link=o.link?`<p><a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener">${k=='dataviz'?t.visit:t.buy} ↗</a></p>`:'';return `${back}<div class="detail">${gallery(o)}<div><h1>${esc(x(o,'title'))}</h1>${o.series?`<p class="m">${esc(o.series)}${o.number?', Book '+esc(o.number):''}</p>`:''}<div class="rich">${md(x(o,'desc'))}</div><div class="tags">${String(o.keywords||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('')}</div>${link}${set.length?`<h2>${t.set}</h2><div class="row tall" style="margin-top:12px">${set.map(card).join('')}</div>`:''}</div></div>`}
+function render(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}const t=T[L],[p,a,b]=location.hash.slice(1).split('/'),cur=p=='item'?({journals:'books',notebooks:'books',dataviz:'data'}[a]||a):p;
+document.documentElement.lang=L;
+$('nav').innerHTML=N.map((n,j)=>`<a href="#${n}" ${n==cur?'aria-current="page"':''}>${t.nav[j]}</a>`).join('');
 $('lang').innerHTML=[['en','EN'],['ko','KO'],['vi','VN']].map(([k,l])=>`<button data-l="${k}" aria-pressed="${k==L}">${l}</button>`).join('');
 let h;
 if(p=='item')h=detail(a,+b);
 else if(p=='books')h=`<h1>${t.books}</h1><div class="ctl">${['books','journals','notebooks'].map(k=>`<button data-jump="${k}">${t[k]}</button>`).join('')}</div>`+['books','journals','notebooks'].map(shelf).join('');
 else if(p=='data'||p=='design'){const k=p=='data'?'dataviz':'design';h=`<h1>${t[k]}</h1><div class="row wide all">${items(k).map(card).join('')}</div>`}
-else if(p=='blog'){const c=route.category?decodeURIComponent(route.category):'',cs={};posts().forEach(o=>{if(key(o.category))cs[key(o.category)]=o.category.trim()});
-h=`<h1>Blog</h1><div class="ctl" style="flex-wrap:wrap;margin-bottom:24px">${[['',t.any],...Object.entries(cs)].map(([k,v])=>`<a href="${pagePath('blog')}${k?'?category='+encodeURIComponent(k):''}" style="${k==c?'border-color:var(--pink);color:var(--pink)':''}">${esc(v)}</a>`).join('')}</div><div class="row wide all">${posts().filter(o=>!c||key(o.category)==c).map(card).join('')||`<p class="m">${t.none}</p>`}</div>`}
-else if(p=='about'){const o=D.about||{};h=`<img class="av" src="${esc(imgSrc('media/profile.png'))}" alt="YouMe" loading="lazy" decoding="async"><h1>${t.hi}</h1><div class="body">${md(x(o,'bio'))}${[['education',t.edu],['theses',t.th]].map(([k,l])=>(o[k]||[]).length?`<h2>${l}</h2>`+o[k].map(e=>`<h3>${esc(x(e,'title'))}</h3><p class="m">${esc([e.school,e.years,e.year].filter(Boolean).join(', '))}</p>${md(x(e,'desc'))}${e.file?`<a class="btn" href="${esc(e.file)}" target="_blank" rel="noopener">PDF ↗</a>`:''}`).join(''):'').join('')}</div>`}
-else{h=heroHTML();
+else if(p=='blog'){const c=a?decodeURIComponent(a):'',cs={};posts().forEach(o=>{if(key(o.category))cs[key(o.category)]=o.category.trim()});
+h=`<h1>Blog</h1><div class="ctl" style="flex-wrap:wrap;margin-bottom:24px">${[['',t.any],...Object.entries(cs)].map(([k,v])=>`<a href="#blog${k?'/'+encodeURIComponent(k):''}" style="${k==c?'border-color:var(--pink);color:var(--pink)':''}">${esc(v)}</a>`).join('')}</div><div class="row wide all">${posts().filter(o=>!c||key(o.category)==c).map(card).join('')||`<p class="m">${t.none}</p>`}</div>`}
+else if(p=='about'){const o=D.about||{};h=`<img class="av" src="${esc(imgSrc('media/profile.png'))}" alt="YouMe"><h1>${t.hi}</h1><div class="body">${md(x(o,'bio'))}${[['education',t.edu],['theses',t.th]].map(([k,l])=>(o[k]||[]).length?`<h2>${l}</h2>`+o[k].map(e=>`<h3>${esc(x(e,'title'))}</h3><p class="m">${esc([e.school,e.years,e.year].filter(Boolean).join(', '))}</p>${md(x(e,'desc'))}${e.file?`<a class="btn" href="${esc(e.file)}" target="_blank" rel="noopener">PDF ↗</a>`:''}`).join(''):'').join('')}</div>`}
+else{let top=['books','journals','notebooks'].flatMap(items).filter(o=>o.home);if(!top.length)top=['books','journals'].flatMap(k=>items(k).slice(0,1));
+const n=top.length,o=top[((slide%n)+n)%n];
+h=o?`<div class="hero"><div><h1>${esc(x(o,'title'))}</h1><p class="m clamp">${plain(x(o,'desc'))}</p><p><a class="btn" href="#item/${o.k}/${o.i}">→</a></p>${n>1?`<div class="ctl"><button data-slide="-1" aria-label="Previous">‹</button><button data-slide="1" aria-label="Next">›</button></div>`:''}</div>${pics(o)[0]?`<a class="shot" href="#item/${o.k}/${o.i}"><img src="${esc(imgSrc(pics(o)[0]))}" alt="${esc(x(o,'title'))}"></a>`:''}</div>`:'';
 const fav=k=>{const f=items(k).filter(o=>o.home);return f.length?f:items(k)};
 h+='<div class="home-sections">';[['books',items('books'),'books'],['dataviz',fav('dataviz'),'data'],['design',items('design'),'design'],['blog',posts(),'blog']].forEach(([k,l,to])=>{if(l.length)h+=row(k,t[k],l,to)});h+='</div>'}
-$('main').innerHTML=h;updateSeo(route);window.__SEO_READY=true;if(!p||p==='home'){const featured=['books','journals','notebooks'].flatMap(items).filter(o=>o.home);const fallback=featured.length?featured:['books','journals'].flatMap(k=>items(k).slice(0,1));if(fallback.length>1)heroTimer=setInterval(()=>{slide=(slide+1)%fallback.length;const hero=$('home-hero');if(hero)hero.outerHTML=heroHTML()},5000)}}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.gallery!==undefined){const route=routeState(),o=route.item,p=o?pics(o)[+d.gallery]:null;if(p){const main=$('gallery-main');if(main)main.src=imgSrc(p);document.querySelectorAll('.gallery-thumb').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.gallery===+d.gallery)))}return}
-if(d.l){location.href=changeLanguagePath(d.l)}else if(d.all){open[d.all]=!open[d.all];render();$('r-'+d.all).scrollIntoView({block:'center'})}
+$('main').innerHTML=h;if(!p||p==='home'){const featured=['books','journals','notebooks'].flatMap(items).filter(o=>o.home);const fallback=featured.length?featured:['books','journals'].flatMap(k=>items(k).slice(0,1));if(fallback.length>1)heroTimer=setInterval(()=>{slide=(slide+1)%fallback.length;render()},5000)}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.gallery!==undefined){const parts=location.hash.slice(1).split('/'),o=items(parts[1])[+parts[2]],p=o?pics(o)[+d.gallery]:null;if(p){const main=$('gallery-main');if(main)main.src=imgSrc(p);document.querySelectorAll('.gallery-thumb').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.gallery===+d.gallery)))}return}
+if(d.l){L=d.l;render()}else if(d.all){open[d.all]=!open[d.all];render();$('r-'+d.all).scrollIntoView({block:'center'})}
 else if(d.go){const r=$('r-'+d.r);r.scrollBy({left:d.go*r.clientWidth*.85,behavior:'smooth'})}
 else if(d.slide){slide+=+d.slide;render()}
 else if(d.jump)$('s-'+d.jump).scrollIntoView({behavior:'smooth'});
-else if('back' in d){history.length>1?history.back():location.href=pagePath('books')}
+else if('back' in d){history.length>1?history.back():location.hash='home'}
 else if(b.id=='top')scrollTo({top:0,behavior:'smooth'})});
-document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(!link||link.target||link.origin!==location.origin)return;const u=new URL(link.href);if(!u.pathname.startsWith('/en/')&&!u.pathname.startsWith('/ko/')&&!u.pathname.startsWith('/vi/'))return;e.preventDefault();history.pushState({},'',u.pathname+u.search);render();scrollTo(0,0)});
-onpopstate=()=>{render();scrollTo(0,0)};
+const pos={};let last=location.hash;
+onhashchange=e=>{pos[last]=scrollY;last=location.hash;render();scrollTo(0,last.startsWith('#item')?0:pos[last]||0)};
 onscroll=()=>{$('top').hidden=scrollY<500};
 history.scrollRestoration='manual';
 const F='https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/';
 $('foot').innerHTML=[['Amazon','amazon','https://www.amazon.com/author/youmeartista'],['Pinterest','pinterest','https://pinterest.com/youmeartista/'],['YouTube','youtube','https://www.youtube.com/@youmeartista'],['Instagram','instagram','https://www.instagram.com/youme.artista/']].map(([n,i,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}" style="--i:url(${F+i}.svg)"></a>`).join('');
-Promise.all(K.map(k=>fetch('/data/'+k+'.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>D[k]=v).catch(()=>{}))).then(()=>{if(location.pathname==='/'&&location.hash){const [p,k,i]=location.hash.slice(1).split('/');if(p==='item'){const o=items(k)[+i];if(o)history.replaceState({},'',itemPath(o));}else if(p)history.replaceState({},'',pagePath(p));}render();});
+Promise.all(K.map(k=>fetch('data/'+k+'.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>D[k]=v).catch(()=>{}))).then(render);
 </script></body></html>
