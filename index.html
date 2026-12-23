@@ -33,6 +33,8 @@ footer{border-top:1px solid #333;padding-top:24px;padding-bottom:32px;display:fl
 .edu{border-top:1px solid #333;padding:16px 0;max-width:640px}
 @media(max-width:700px){.book{justify-self:start;max-width:260px}.hero{grid-template-columns:1fr}.cover{justify-self:start;max-width:240px}}
 .cats a{margin-right:18px}.cats a[aria-current]{color:var(--pink);font-weight:800}article img,.body img{max-width:100%;height:auto}.thumb{width:100%;display:block;margin-bottom:12px}.body{max-width:68ch}
+#lang button{padding:4px}.series{color:var(--pink);font-weight:800;margin:24px 0 16px}
+@media(max-width:700px){header.w{padding-left:16px;padding-right:16px}nav{flex-wrap:nowrap;overflow-x:auto;gap:16px;font-size:13px;white-space:nowrap;padding:4px 0}nav a[href="#home"]{display:none}main{padding-top:36px}.books{grid-template-columns:1fr 1fr;gap:24px 14px}}
 </style></head><body>
 <header class="w"><a class="logo" href="#home">youmeartista</a><div id="lang"></div><nav id="nav"></nav></header>
 <main class="w" id="main"></main>
@@ -55,14 +57,16 @@ const grid=(k,a,w)=>`<div class="grid ${w||''}">${(D[k]||[]).map(o=>card(o,a)).j
 const posts=()=>(D.blog||[]).map((o,i)=>({...o,i})).sort((a,b)=>String(b.date||'').localeCompare(a.date||''));
 const list=a=>a.length?'<div class="grid">'+a.map(o=>`<article>${o.image?`<img class="thumb" src="${o.image}" alt="">`:''}<h3><a href="#blog/post/${o.i}">${o.title}</a></h3><p class="m">${[o.date,o.category].filter(Boolean).join(', ')}</p></article>`).join('')+'</div>':`<p class="m">${T[L].blog}</p>`;
 function render(){
-const t=T[L],[p0,sub,arg]=location.hash.slice(1).split('/'),p=P.includes(p0)?p0:'home',n=t.n[P.indexOf(p)],ab=D.about||{};
+const t=T[L],[p0,sub,arg]=location.hash.slice(1).split('/'),p=['journals','notebooks'].includes(p0)?'books':P.includes(p0)?p0:'home',n=t.n[P.indexOf(p)],ab=D.about||{};
 document.documentElement.lang=L;
-$('nav').innerHTML=P.map((k,j)=>`<a href="#${k}" ${k==p?'aria-current="page"':''}>${t.n[j]}</a>`).join('');
-$('lang').innerHTML=Object.keys(T).map(k=>`<button data-l="${k}" aria-pressed="${k==L}">${{en:'EN',ko:'한국어',vi:'Tiếng Việt'}[k]}</button>`).join('');
+$('nav').innerHTML=P.map((k,j)=>['journals','notebooks'].includes(k)?'':`<a href="#${k}" ${k==p?'aria-current="page"':''}>${t.n[j]}</a>`).join('');
+$('lang').innerHTML=Object.keys(T).map(k=>`<button data-l="${k}" aria-pressed="${k==L}">${{en:'EN',ko:'KO',vi:'VN'}[k]}</button>`).join('<span class="m">-</span>');
 const sec=(k,b)=>`<h2>${t.n[P.indexOf(k)]}</h2>${b}<p><a href="#${k}">${t.more}</a></p>`;
 let h=`<h1>${n}</h1>`;
 if(p=='home'){const b=(D.books||[])[0];h=(b?`<div class="hero"><div><h1>${x(b,'title')}</h1><p>${x(b,'desc')}</p>${ext(b.link,t.amz)}</div><a class="book" href="#books"><img src="${b.image}" alt="${x(b,'title')}"></a></div>`:'')+sec('data',grid('dataviz',t.open,'wide'))+sec('design',grid('design',t.open))+sec('blog',list(posts().slice(0,3)))}
-else if(['books','journals','notebooks'].includes(p))h+=grid(p,t.amz);
+else if(p=='books')h+=['books','journals','notebooks'].map(k=>{const a=D[k]||[];if(!a.length)return'';
+const g={};a.forEach(o=>(g[o.series||'']=g[o.series||'']||[]).push(o));
+return `<h2>${t.n[P.indexOf(k)]}</h2>`+Object.keys(g).sort((x,y)=>(!x)-(!y)).map(n=>(n?`<h3 class="series">${n}</h3>`:'')+'<div class="grid books">'+g[n].sort((a,b)=>(a.volume||99)-(b.volume||99)).map(o=>card({...o,['title_'+L]:(o.volume?'Book '+o.volume+'. ':'')+x(o,'title')},t.amz)).join('')+'</div>').join('')}).join('');
 else if(p=='data')h+=grid('dataviz',t.open,'wide');
 else if(p=='design')h+=grid('design',t.open);
 else if(p=='blog'){
