@@ -4,7 +4,7 @@
   "bio_vi": "Ban ngày là designer, còn trong tim thì là một tâm hồn định hướng học tập suốt đời. Mình đang sống ở Seoul và thích biến những ý tưởng, dữ liệu phức tạp thành trải nghiệm thị giác cuốn hút. Khi không thiết kế hay học, có lẽ bạn sẽ thấy mình đang mê mải với một ngôn ngữ mới hoặc vẽ cuốn sách tiếp theo.",
   "education": [
     {
-      "title_en": "Ph.D. program, Visual Graphic Design",
+      "title_en": "Ph.D. candidate, Visual Graphic Design",
       "title_ko": "시각디자인 박사과정",
       "title_vi": "Nghiên cứu sinh tiến sĩ Visual Graphic Design",
       "school": "Seoul National University of Science and Technology",
@@ -16,5 +16,6 @@
       "school": "HongIk University",
       "years": "2019-2023"
     }
-  ]
+  ],
+  "theses": []
 }
