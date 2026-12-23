@@ -1,0 +1,265 @@
+media:
+  input: media
+  output: media
+content:
+- name: books
+  label: Books
+  type: file
+  path: data/books.json
+  format: json
+  fields:
+  - name: title_en
+    label: Title (EN)
+    type: string
+  - name: title_ko
+    label: Title (KO)
+    type: string
+  - name: title_vi
+    label: Title (VI)
+    type: string
+  - name: desc_en
+    label: Description (EN)
+    type: text
+  - name: desc_ko
+    label: Description (KO)
+    type: text
+  - name: desc_vi
+    label: Description (VI)
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: link
+    label: Link
+    type: string
+  list: true
+- name: journals
+  label: Guided journals
+  type: file
+  path: data/journals.json
+  format: json
+  fields:
+  - name: title_en
+    label: Title (EN)
+    type: string
+  - name: title_ko
+    label: Title (KO)
+    type: string
+  - name: title_vi
+    label: Title (VI)
+    type: string
+  - name: desc_en
+    label: Description (EN)
+    type: text
+  - name: desc_ko
+    label: Description (KO)
+    type: text
+  - name: desc_vi
+    label: Description (VI)
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: link
+    label: Link
+    type: string
+  list: true
+- name: notebooks
+  label: Notebooks
+  type: file
+  path: data/notebooks.json
+  format: json
+  fields:
+  - name: title_en
+    label: Title (EN)
+    type: string
+  - name: title_ko
+    label: Title (KO)
+    type: string
+  - name: title_vi
+    label: Title (VI)
+    type: string
+  - name: desc_en
+    label: Description (EN)
+    type: text
+  - name: desc_ko
+    label: Description (KO)
+    type: text
+  - name: desc_vi
+    label: Description (VI)
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: link
+    label: Link
+    type: string
+  list: true
+- name: dataviz
+  label: Data visualization
+  type: file
+  path: data/dataviz.json
+  format: json
+  fields:
+  - name: title_en
+    label: Title (EN)
+    type: string
+  - name: title_ko
+    label: Title (KO)
+    type: string
+  - name: title_vi
+    label: Title (VI)
+    type: string
+  - name: desc_en
+    label: Description (EN)
+    type: text
+  - name: desc_ko
+    label: Description (KO)
+    type: text
+  - name: desc_vi
+    label: Description (VI)
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: link
+    label: Link
+    type: string
+  list: true
+- name: design
+  label: Design projects
+  type: file
+  path: data/design.json
+  format: json
+  fields:
+  - name: title_en
+    label: Title (EN)
+    type: string
+  - name: title_ko
+    label: Title (KO)
+    type: string
+  - name: title_vi
+    label: Title (VI)
+    type: string
+  - name: desc_en
+    label: Description (EN)
+    type: text
+  - name: desc_ko
+    label: Description (KO)
+    type: text
+  - name: desc_vi
+    label: Description (VI)
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: link
+    label: Link
+    type: string
+  - name: gallery
+    label: More images
+    type: image
+    list: true
+  list: true
+- name: blog
+  label: Blog posts
+  type: file
+  path: data/blog.json
+  format: json
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: date
+    label: Date
+    type: date
+  - name: category
+    label: Category (type to create a new one)
+    type: select
+    options:
+      creatable: true
+      values:
+      - Language learning
+      - Design study
+      - Data visualization
+  - name: image
+    label: Cover image
+    type: image
+  - name: body
+    label: Content
+    type: rich-text
+  list: true
+- name: about
+  label: About
+  type: file
+  path: data/about.json
+  format: json
+  fields:
+  - name: bio_en
+    label: Bio (EN)
+    type: rich-text
+  - name: bio_ko
+    label: Bio (KO)
+    type: rich-text
+  - name: bio_vi
+    label: Bio (VI)
+    type: rich-text
+  - name: education
+    label: Education
+    type: object
+    list: true
+    fields:
+    - name: title_en
+      label: Degree (EN)
+      type: string
+    - name: title_ko
+      label: Degree (KO)
+      type: string
+    - name: title_vi
+      label: Degree (VI)
+      type: string
+    - name: school
+      label: School
+      type: string
+    - name: years
+      label: Years
+      type: string
+    - name: desc_en
+      label: Details (EN)
+      type: rich-text
+    - name: desc_ko
+      label: Details (KO)
+      type: rich-text
+    - name: desc_vi
+      label: Details (VI)
+      type: rich-text
+  - name: theses
+    label: Theses
+    type: object
+    list: true
+    fields:
+    - name: title_en
+      label: Title (EN)
+      type: string
+    - name: title_ko
+      label: Title (KO)
+      type: string
+    - name: title_vi
+      label: Title (VI)
+      type: string
+    - name: year
+      label: Year
+      type: string
+    - name: desc_en
+      label: Summary (EN)
+      type: text
+    - name: desc_ko
+      label: Summary (KO)
+      type: text
+    - name: desc_vi
+      label: Summary (VI)
+      type: text
+    - name: file
+      label: PDF
+      type: file
+ 
