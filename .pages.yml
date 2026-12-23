@@ -310,18 +310,33 @@ content:
       collection: categories
       value: '{name}'
       label: '{name}'
+  - name: image
+    label: Cover image (pick one of the post images)
+    type: image
   - name: images
-    label: Blog images (up to 3; displayed in a horizontal row)
+    label: Photos at the top (optional)
     type: image
     options:
-      multiple:
-        max: 3
-  - name: image
-    label: Legacy cover image (for older posts)
-    type: image
+      multiple: true
   - name: body
     label: Content
     type: rich-text
+  - name: content_blocks
+    label: More paragraphs and photos
+    type: object
+    list:
+      collapsible:
+        collapsed: false
+        summary: Block {index}
+    fields:
+    - name: text
+      label: Paragraph
+      type: rich-text
+    - name: images
+      label: Photos under this paragraph (optional)
+      type: image
+      options:
+        multiple: true
 - name: categories
   label: Blog categories
   type: file
@@ -408,3 +423,6 @@ content:
     - name: file
       label: PDF
       type: file
+  - name: contact_key
+    label: Contact form key (from web3forms.com)
+    type: string
