@@ -38,11 +38,10 @@ content:
     label: Which book in the series? (1, 2, 3)
     type: number
   - name: images
-    label: Gallery images (first = main image, up to 5)
+    label: Images (first = cover, max 3)
     type: image
     options:
-      multiple:
-        max: 5
+      multiple: true
   - name: desc_en
     label: Description (EN)
     type: rich-text
@@ -57,12 +56,6 @@ content:
     type: string
   - name: keywords
     label: Keywords (separate with commas)
-    type: string
-  - name: slug
-    label: SEO URL slug (optional; keep stable once published)
-    type: string
-  - name: seo_description
-    label: SEO meta description (optional; max about 160 characters)
     type: string
 - name: journals
   label: Guided journals
@@ -97,11 +90,10 @@ content:
     label: Which book in the series? (1, 2, 3)
     type: number
   - name: images
-    label: Gallery images (first = main image, up to 5)
+    label: Images (first = cover, max 3)
     type: image
     options:
-      multiple:
-        max: 5
+      multiple: true
   - name: desc_en
     label: Description (EN)
     type: rich-text
@@ -116,12 +108,6 @@ content:
     type: string
   - name: keywords
     label: Keywords (separate with commas)
-    type: string
-  - name: slug
-    label: SEO URL slug (optional; keep stable once published)
-    type: string
-  - name: seo_description
-    label: SEO meta description (optional; max about 160 characters)
     type: string
 - name: notebooks
   label: Notebooks
@@ -156,11 +142,10 @@ content:
     label: Which book in the series? (1, 2, 3)
     type: number
   - name: images
-    label: Gallery images (first = main image, up to 5)
+    label: Images (first = cover, max 3)
     type: image
     options:
-      multiple:
-        max: 5
+      multiple: true
   - name: desc_en
     label: Description (EN)
     type: rich-text
@@ -175,12 +160,6 @@ content:
     type: string
   - name: keywords
     label: Keywords (separate with commas)
-    type: string
-  - name: slug
-    label: SEO URL slug (optional; keep stable once published)
-    type: string
-  - name: seo_description
-    label: SEO meta description (optional; max about 160 characters)
     type: string
 - name: series
   label: Series list
@@ -218,7 +197,7 @@ content:
     label: Title (VI)
     type: string
   - name: images
-    label: Gallery images (first = main image, up to 3)
+    label: Images (first = cover, max 3)
     type: image
     options:
       multiple: true
@@ -236,12 +215,6 @@ content:
     type: string
   - name: keywords
     label: Keywords (separate with commas)
-    type: string
-  - name: slug
-    label: SEO URL slug (optional; keep stable once published)
-    type: string
-  - name: seo_description
-    label: SEO meta description (optional; max about 160 characters)
     type: string
 - name: design
   label: Design projects
@@ -263,39 +236,10 @@ content:
     label: Title (VI)
     type: string
   - name: images
-    label: Gallery images (unlimited)
+    label: Images (first = cover)
     type: image
     options:
       multiple: true
-  - name: content_blocks
-    label: Content blocks (add text and image blocks in any order)
-    type: object
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{block_type}'
-    fields:
-    - name: block_type
-      label: Block type
-      type: select
-      options:
-        values:
-        - text
-        - image
-    - name: text_en
-      label: Text (EN)
-      type: rich-text
-    - name: text_ko
-      label: Text (KO)
-      type: rich-text
-    - name: text_vi
-      label: Text (VI)
-      type: rich-text
-    - name: images
-      label: Images (unlimited; for image blocks)
-      type: image
-      options:
-        multiple: true
   - name: desc_en
     label: Description (EN)
     type: rich-text
@@ -311,12 +255,6 @@ content:
   - name: keywords
     label: Keywords (separate with commas)
     type: string
-  - name: slug
-    label: SEO URL slug (optional; keep stable once published)
-    type: string
-  - name: seo_description
-    label: SEO meta description (optional; max about 160 characters)
-    type: string
 - name: blog
   label: Blog posts
   type: file
@@ -328,16 +266,7 @@ content:
       summary: '{title}'
   fields:
   - name: title
-    label: Legacy title (fallback)
-    type: string
-  - name: title_en
-    label: Title (EN)
-    type: string
-  - name: title_ko
-    label: Title (KO)
-    type: string
-  - name: title_vi
-    label: Title (VI)
+    label: Title
     type: string
   - name: date
     label: Date
@@ -349,42 +278,12 @@ content:
       collection: categories
       value: '{name}'
       label: '{name}'
-  - name: images
-    label: Blog images (up to 3; displayed in a horizontal row)
-    type: image
-    options:
-      multiple:
-        max: 3
   - name: image
-    label: Legacy cover image (for older posts)
+    label: Cover image
     type: image
   - name: body
     label: Content
     type: rich-text
-  - name: body_en
-    label: Content (EN)
-    type: rich-text
-  - name: body_ko
-    label: Content (KO)
-    type: rich-text
-  - name: body_vi
-    label: Content (VI)
-    type: rich-text
-  - name: slug
-    label: SEO URL slug (optional; keep stable once published)
-    type: string
-  - name: seo_description
-    label: SEO meta description (optional; max about 160 characters)
-    type: string
-  - name: seo_description_en
-    label: SEO description (EN)
-    type: text
-  - name: seo_description_ko
-    label: SEO description (KO)
-    type: text
-  - name: seo_description_vi
-    label: SEO description (VI)
-    type: text
 - name: categories
   label: Blog categories
   type: file
