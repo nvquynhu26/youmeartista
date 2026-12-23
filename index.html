@@ -2,6 +2,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>youmeartista | Books, data visualization and design by YouMe</title>
 <meta name="description" content="Portfolio of YouMe: books, guided journals, notebooks, data visualizations, graphic design and a blog.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800&family=Noto+Sans+KR:wght@300;500;800&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#f0389a;--gold:#f8ca38;--mute:#a8a8a8;--line:#2a2a2a;color-scheme:dark}
@@ -58,9 +60,8 @@ const T={
 en:{nav:['Books','Data Viz','Design','Blog','About'],books:'Books',journals:'Journals',notebooks:'Notebooks',dataviz:'Data Visualization',design:'Design',blog:'Blog',one:'Single titles',all:'View all',less:'Collapse',back:'Back',visit:'Visit',buy:'Amazon',set:'Goes with this book',none:'Coming soon',hi:"Hi, I'm YouMe",edu:'Education',th:'Theses',any:'All'},
 ko:{nav:['도서','데이터','디자인','블로그','소개'],books:'도서',journals:'저널',notebooks:'노트',dataviz:'데이터 시각화',design:'디자인',blog:'블로그',one:'단행본',all:'전체 보기',less:'접기',back:'뒤로',visit:'방문',buy:'Amazon',set:'함께 보는 구성',none:'준비 중',hi:'안녕하세요, YouMe입니다',edu:'학력',th:'논문',any:'전체'},
 vi:{nav:['Sách','Data Viz','Thiết kế','Blog','Về mình'],books:'Sách',journals:'Journal',notebooks:'Notebook',dataviz:'Data Visualization',design:'Thiết kế',blog:'Blog',one:'Sách riêng',all:'Xem tất cả',less:'Thu gọn',back:'Quay lại',visit:'Xem web',buy:'Amazon',set:'Đi kèm cuốn này',none:'Sắp ra mắt',hi:'Xin chào, mình là YouMe',edu:'Học vấn',th:'Luận văn',any:'Tất cả'}};
-let L='en',D={},open={},slide=0,heroTimer=null;
-const ASSET_VERSION=Date.now();
-const imgSrc=p=>{if(!p)return '';const u=new URL(p,location.href);u.searchParams.set('v',ASSET_VERSION);return u.href};
+let L=window.LANG||'en',D={},open={},slide=0,heroTimer=null;
+const imgSrc=p=>p||'';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const x=(o,k)=>o[k+'_'+L]||o[k+'_en']||o[k]||'';
@@ -69,7 +70,7 @@ const plain=s=>md(s).replace(/<[^>]*>/g,' ');
 const arr=k=>Array.isArray(D[k])?D[k]:[];
 const key=s=>String(s||'').trim().toLowerCase();
 const items=k=>arr(k).map((o,i)=>({...o,i,k}));
-const pics=o=>{const a=[].concat(o.images||[],o.image||[],o.gallery||[]).filter(Boolean);if(o.k=='books'||o.k=='journals'||o.k=='notebooks')return a.slice(0,5);if(o.k=='blog')return a.slice(0,3);if(o.k=='design')return a;return a.slice(0,3)};
+const pics=o=>{let a=[].concat(o.images||[]).filter(Boolean);if(!a.length)a=[].concat(o.image||[],o.gallery||[]).filter(Boolean);if(o.k=='books'||o.k=='journals'||o.k=='notebooks')return a.slice(0,5);if(o.k=='blog')return a.slice(0,3);if(o.k=='design')return a;return a.slice(0,3)};
 const meta=o=>[o.date,o.category].filter(Boolean).join(', ');
 const card=o=>`<a href="#item/${o.k}/${o.i}">${pics(o)[0]?`<img class="th" src="${esc(imgSrc(pics(o)[0]))}" alt="${esc(x(o,'title'))}" loading="lazy">`:'<div class="th"></div>'}<h3>${esc(x(o,'title'))}</h3><p class="m clamp">${o.k=='blog'?esc(meta(o)):plain(x(o,'desc'))}</p></a>`;
 function row(id,label,list,more){const t=T[L],a=open[id],tall=/^(books|journals|notebooks)/.test(id);
@@ -82,7 +83,12 @@ function gallery(o){const images=pics(o);if(!images.length)return '<div class="p
 function blogGallery(o){const images=pics(o);return images.length?`<div class="blog-gallery">${images.map((p,j)=>`<img src="${esc(imgSrc(p))}" alt="${esc(o.title||'Blog image')} ${j+1}" loading="lazy">`).join('')}</div>`:''}
 function designContent(o){const blocks=Array.isArray(o.content_blocks)?o.content_blocks:[];if(blocks.length)return `<div class="design-content">${blocks.map(b=>{const type=b.block_type||'text',text=x(b,'text'),images=[].concat(b.images||b.image||[]).filter(Boolean);return `<section class="design-block">${type==='image'?'':(text?`<div class="rich">${md(text)}</div>`:'')}${type==='image'&&images.length?`<div class="design-block-images ${images.length>1?'multiple':''}">${images.map((p,j)=>`<img src="${esc(imgSrc(p))}" alt="${esc(x(o,'title'))} – image ${j+1}" loading="lazy">`).join('')}</div>`:''}</section>`}).join('')}</div>`;const legacyText=x(o,'desc'),legacyImages=pics(o);return `<div class="design-content">${legacyText?`<section class="design-block rich">${md(legacyText)}</section>`:''}${legacyImages.length?`<section class="design-block design-block-images">${legacyImages.map((p,j)=>`<img src="${esc(imgSrc(p))}" alt="${esc(x(o,'title'))} – image ${j+1}" loading="lazy">`).join('')}</section>`:''}</div>`}
 function detail(k,i){const t=T[L],o=items(k)[i];if(!o)return `<p>${t.none}</p>`;const back=`<button class="btn" data-back>← ${t.back}</button>`;if(k=='blog')return `${back}<article class="body blog-body"><h1>${esc(o.title)}</h1><p class="m">${esc(meta(o))}</p>${blogGallery(o)}${md(o.body)}</article>`;if(k=='design'){const link=o.link?`<p><a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener">${t.visit} ↗</a></p>`:'';return `${back}<h1>${esc(x(o,'title'))}</h1>${designContent(o)}${link}`;}const set=o.series&&o.number?['books','journals','notebooks'].filter(a=>a!=k).flatMap(items).filter(a=>key(a.series)==key(o.series)&&a.number==o.number):[];const link=o.link?`<p><a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener">${k=='dataviz'?t.visit:t.buy} ↗</a></p>`:'';return `${back}<div class="detail">${gallery(o)}<div><h1>${esc(x(o,'title'))}</h1>${o.series?`<p class="m">${esc(o.series)}${o.number?', Book '+esc(o.number):''}</p>`:''}<div class="rich">${md(x(o,'desc'))}</div><div class="tags">${String(o.keywords||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('')}</div>${link}${set.length?`<h2>${t.set}</h2><div class="row tall" style="margin-top:12px">${set.map(card).join('')}</div>`:''}</div></div>`}
-function render(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}const t=T[L],[p,a,b]=location.hash.slice(1).split('/'),cur=p=='item'?({journals:'books',notebooks:'books',dataviz:'data'}[a]||a):p;
+const featured=()=>{const f=['books','journals','notebooks'].flatMap(items).filter(o=>o.home);return f.length?f:['books','journals'].flatMap(k=>items(k).slice(0,1))};
+function heroHTML(){const top=featured(),n=top.length;if(!n)return '';const o=top[((slide%n)+n)%n],src=pics(o)[0];
+return `<div class="hero"><div><h1>${esc(x(o,'title'))}</h1><p class="m clamp">${plain(x(o,'desc'))}</p><p><a class="btn" href="#item/${o.k}/${o.i}">→</a></p>${n>1?`<div class="ctl"><button data-slide="-1" aria-label="Previous">‹</button><button data-slide="1" aria-label="Next">›</button></div>`:''}</div>${src?`<a class="shot" href="#item/${o.k}/${o.i}"><img src="${esc(src)}" alt="${esc(x(o,'title'))}"></a>`:''}</div>`}
+const turn=d=>{slide+=d;const el=$('hero');if(el)el.innerHTML=heroHTML()};
+const route=()=>location.hash.slice(1)||window.ROUTE||'';
+function render(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}const t=T[L],[p,a,b]=route().split('/'),cur=p=='item'?({journals:'books',notebooks:'books',dataviz:'data'}[a]||a):p;
 document.documentElement.lang=L;
 $('nav').innerHTML=N.map((n,j)=>`<a href="#${n}" ${n==cur?'aria-current="page"':''}>${t.nav[j]}</a>`).join('');
 $('lang').innerHTML=[['en','EN'],['ko','KO'],['vi','VN']].map(([k,l])=>`<button data-l="${k}" aria-pressed="${k==L}">${l}</button>`).join('');
@@ -93,16 +99,14 @@ else if(p=='data'||p=='design'){const k=p=='data'?'dataviz':'design';h=`<h1>${t[
 else if(p=='blog'){const c=a?decodeURIComponent(a):'',cs={};posts().forEach(o=>{if(key(o.category))cs[key(o.category)]=o.category.trim()});
 h=`<h1>Blog</h1><div class="ctl" style="flex-wrap:wrap;margin-bottom:24px">${[['',t.any],...Object.entries(cs)].map(([k,v])=>`<a href="#blog${k?'/'+encodeURIComponent(k):''}" style="${k==c?'border-color:var(--pink);color:var(--pink)':''}">${esc(v)}</a>`).join('')}</div><div class="row wide all">${posts().filter(o=>!c||key(o.category)==c).map(card).join('')||`<p class="m">${t.none}</p>`}</div>`}
 else if(p=='about'){const o=D.about||{};h=`<img class="av" src="${esc(imgSrc('media/profile.png'))}" alt="YouMe"><h1>${t.hi}</h1><div class="body">${md(x(o,'bio'))}${[['education',t.edu],['theses',t.th]].map(([k,l])=>(o[k]||[]).length?`<h2>${l}</h2>`+o[k].map(e=>`<h3>${esc(x(e,'title'))}</h3><p class="m">${esc([e.school,e.years,e.year].filter(Boolean).join(', '))}</p>${md(x(e,'desc'))}${e.file?`<a class="btn" href="${esc(e.file)}" target="_blank" rel="noopener">PDF ↗</a>`:''}`).join(''):'').join('')}</div>`}
-else{let top=['books','journals','notebooks'].flatMap(items).filter(o=>o.home);if(!top.length)top=['books','journals'].flatMap(k=>items(k).slice(0,1));
-const n=top.length,o=top[((slide%n)+n)%n];
-h=o?`<div class="hero"><div><h1>${esc(x(o,'title'))}</h1><p class="m clamp">${plain(x(o,'desc'))}</p><p><a class="btn" href="#item/${o.k}/${o.i}">→</a></p>${n>1?`<div class="ctl"><button data-slide="-1" aria-label="Previous">‹</button><button data-slide="1" aria-label="Next">›</button></div>`:''}</div>${pics(o)[0]?`<a class="shot" href="#item/${o.k}/${o.i}"><img src="${esc(imgSrc(pics(o)[0]))}" alt="${esc(x(o,'title'))}"></a>`:''}</div>`:'';
+else{h=`<div id="hero">${heroHTML()}</div>`;
 const fav=k=>{const f=items(k).filter(o=>o.home);return f.length?f:items(k)};
 h+='<div class="home-sections">';[['books',items('books'),'books'],['dataviz',fav('dataviz'),'data'],['design',items('design'),'design'],['blog',posts(),'blog']].forEach(([k,l,to])=>{if(l.length)h+=row(k,t[k],l,to)});h+='</div>'}
-$('main').innerHTML=h;if(!p||p==='home'){const featured=['books','journals','notebooks'].flatMap(items).filter(o=>o.home);const fallback=featured.length?featured:['books','journals'].flatMap(k=>items(k).slice(0,1));if(fallback.length>1)heroTimer=setInterval(()=>{slide=(slide+1)%fallback.length;render()},5000)}}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.gallery!==undefined){const parts=location.hash.slice(1).split('/'),o=items(parts[1])[+parts[2]],p=o?pics(o)[+d.gallery]:null;if(p){const main=$('gallery-main');if(main)main.src=imgSrc(p);document.querySelectorAll('.gallery-thumb').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.gallery===+d.gallery)))}return}
+$('main').innerHTML=h;if((!p||p==='home')&&featured().length>1)heroTimer=setInterval(()=>turn(1),5000)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.gallery!==undefined){const parts=route().split('/'),o=items(parts[1])[+parts[2]],p=o?pics(o)[+d.gallery]:null;if(p){const main=$('gallery-main');if(main)main.src=imgSrc(p);document.querySelectorAll('.gallery-thumb').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.gallery===+d.gallery)))}return}
 if(d.l){L=d.l;render()}else if(d.all){open[d.all]=!open[d.all];render();$('r-'+d.all).scrollIntoView({block:'center'})}
 else if(d.go){const r=$('r-'+d.r);r.scrollBy({left:d.go*r.clientWidth*.85,behavior:'smooth'})}
-else if(d.slide){slide+=+d.slide;render()}
+else if(d.slide)turn(+d.slide)
 else if(d.jump)$('s-'+d.jump).scrollIntoView({behavior:'smooth'});
 else if('back' in d){history.length>1?history.back():location.hash='home'}
 else if(b.id=='top')scrollTo({top:0,behavior:'smooth'})});

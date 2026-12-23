@@ -1,0 +1,49 @@
+const fs=require('fs');
+const SITE='https://youmeartista.com',LANGS=['en','ko','vi'];
+const read=k=>{try{return JSON.parse(fs.readFileSync(`data/${k}.json`,'utf8'))}catch{return []}};
+const tpl=fs.readFileSync('index.html','utf8');
+fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist');
+for(const d of ['data','media'])fs.cpSync(d,'dist/'+d,{recursive:true});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clean=s=>String(s||'').replace(/\[\/?(pink|gold|blue|green|big|small)\]/g,'').replace(/<[^>]*>/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_#>`\\]+/g,'').trim();
+const slug=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/đ/g,'d').replace(/[^a-z0-9가-힣]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+const HOME={en:['youmeartista | Books, data visualization and design by YouMe','Portfolio of YouMe: illustrated books, guided journals, data visualizations, graphic design and a blog.'],
+ko:['youmeartista | YouMe의 책, 데이터 시각화, 디자인','YouMe의 포트폴리오: 일러스트 도서, 가이드 저널, 데이터 시각화, 그래픽 디자인, 블로그.'],
+vi:['youmeartista | Sách, data visualization và thiết kế của YouMe','Portfolio của YouMe: sách minh họa, guided journal, data visualization, thiết kế đồ họa và blog.']};
+const pages=[{path:'',route:'',t:HOME,body:HOME}];
+const sec={books:['Books','도서','Sách'],data:['Data Visualization','데이터 시각화','Data Visualization'],design:['Design','디자인','Thiết kế'],blog:['Blog','블로그','Blog'],about:['About YouMe','YouMe 소개','Về YouMe']};
+const about=read('about');
+const used=new Set();
+for(const [r,n] of Object.entries(sec))pages.push({path:r,route:r,name:n});
+for(const k of ['books','journals','notebooks','dataviz','design','blog'])read(k).forEach((o,i)=>{
+ let p=`${k}/${slug(o.title_en||o.title)||i+1}`;if(used.has(p))p+='-'+(i+1);used.add(p);
+ pages.push({path:p,route:`item/${k}/${i}`,o,k})});
+const url=(l,p)=>SITE+'/'+[l=='en'?'':l,p].filter(Boolean).join('/')+(l=='en'&&!p?'':'/');
+for(const pg of pages)for(const [j,l] of LANGS.entries()){
+ const o=pg.o,x=(a,k)=>a[k+'_'+l]||a[k+'_en']||a[k]||'';
+ let title,text;
+ if(o){title=x(o,'title');text=clean(x(o,'desc')||o.body||(o.content_blocks||[]).map(b=>x(b,'text')).join('\n'));title+=' | youmeartista'}
+ else if(pg.name){title=pg.name[j]+' | youmeartista';text=pg.route=='about'?clean(x(about,'bio')):HOME[l][1]}
+ else{[title,text]=HOME[l]}
+ const desc=(text||HOME[l][1]).replace(/\s+/g,' ').slice(0,155);
+ const img=o&&([].concat(o.images||[],o.image||[])[0])||'media/cover.jpg';
+ const ld=pg.route==''?{'@context':'https://schema.org','@type':'WebSite',name:'youmeartista',url:SITE+'/'}:{'@context':'https://schema.org','@type':pg.k=='books'?'Book':pg.k=='blog'?'BlogPosting':'CreativeWork',name:o?x(o,'title'):title,author:{'@type':'Person',name:'YouMe'},image:encodeURI(SITE+'/'+img.replace(/^\//,''))};
+ const head=`<base href="/">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${encodeURI(url(l,pg.path))}">
+${LANGS.map(a=>`<link rel="alternate" hreflang="${a}" href="${encodeURI(url(a,pg.path))}">`).join('\n')}
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${encodeURI(url(l,pg.path))}">
+<meta property="og:image" content="${encodeURI(SITE+'/'+img.replace(/^\//,''))}">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
+<script>window.LANG='${l}';window.ROUTE='${pg.route}'</script>`;
+ const links=pg.route==''||!o?pages.filter(q=>q.o).map(q=>`<li><a href="${url(l,q.path)}">${esc(x(q.o,'title'))}</a></li>`).join(''):'';
+ const main=`<h1>${esc(o?x(o,'title'):title)}</h1><p>${esc(text)}</p>${links?`<ul>${links}</ul>`:''}`;
+ const html=tpl.replace('<html lang="en">',`<html lang="${l}">`).replace(/<title>[\s\S]*?<\/title>\s*/,'').replace(/<meta name="description"[^>]*>\s*/,'')
+  .replace('<head>',()=>'<head>'+head).replace('<main class="w" id="main"></main>',()=>`<main class="w" id="main">${main}</main>`);
+ const dir='dist/'+[l=='en'?'':l,pg.path].filter(Boolean).join('/');
+ fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(dir+'/index.html',html)}
+fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.flatMap(p=>LANGS.map(l=>`<url><loc>${encodeURI(url(l,p.path))}</loc></url>`)).join('\n')+'\n</urlset>\n');
+fs.writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+for(const f of fs.readdirSync('.'))if(/^(google|naver)[\w-]*\.html$/.test(f))fs.copyFileSync(f,'dist/'+f);
+console.log('pages:',pages.length*LANGS.length);
