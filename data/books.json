@@ -1,8 +1,9 @@
 [
- {
-  "title_en": "The Dictionary of Lost Memories",
-  "desc_en": "Book 1: Whispers from the End of the World",
-  "image": "media/cover.jpg",
-  "link": "https://www.amazon.com/author/youmeartista"
- }
+  {
+    "title_en": "The Dictionary of Lost Memories",
+    "title_ko": "추억의 사전",
+    "desc_en": "Book 1: Whispers from the End of the World",
+    "image": "media/cover.jpg",
+    "link": "https://www.amazon.com/author/youmeartista"
+  }
 ]
