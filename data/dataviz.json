@@ -25,7 +25,7 @@
     "keywords": "global life expectancy, birth and death rates, interactive data visualization, world demographic trends, population statistics map"
   },
   {
-    "home": false,
+    "home": true,
     "title_en": "AEROVEXIS",
     "images": [
       "media/AEROVEXIS.png"
