@@ -1,22 +1,26 @@
 [
- {
-  "title_en": "Van Gogh Gram",
-  "link": "https://nvquynhu26.github.io/youmefinal/",
-  "home": true
- },
- {
-  "title_en": "Global Life Expectancy",
-  "link": "https://nvquynhu26.github.io/class4/",
-  "home": true
- },
- {
-  "title_en": "AEROVEXIS",
-  "link": "https://nvquynhu26.github.io/class5a/",
-  "home": true
- },
- {
-  "title_en": "SeoulTech Academic Universe",
-  "link": "https://nvquynhu26.github.io/final0/",
-  "home": true
- }
+  {
+    "home": true,
+    "title_en": "Van Gogh Gram",
+    "title_ko": "반고흐 그램",
+    "images": [
+      "media/Vangogh_gram.png"
+    ],
+    "link": "https://nvquynhu26.github.io/youmefinal/"
+  },
+  {
+    "home": true,
+    "title_en": "Global Life Expectancy",
+    "link": "https://nvquynhu26.github.io/class4/"
+  },
+  {
+    "home": true,
+    "title_en": "AEROVEXIS",
+    "link": "https://nvquynhu26.github.io/class5a/"
+  },
+  {
+    "home": true,
+    "title_en": "SeoulTech Academic Universe",
+    "link": "https://nvquynhu26.github.io/final0/"
+  }
 ]
