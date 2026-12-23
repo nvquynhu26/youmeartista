@@ -37,7 +37,7 @@
     "keywords": "global airports map, international flight routes, aviation data visualization, worldwide air travel network, interactive flight map"
   },
   {
-    "home": false,
+    "home": true,
     "title_en": "SeoulTech Academic Universe",
     "images": [
       "media/Seoultech.png"
