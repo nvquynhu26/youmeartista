@@ -38,10 +38,11 @@ content:
     label: Which book in the series? (1, 2, 3)
     type: number
   - name: images
-    label: Images (first = cover, max 3)
+    label: Gallery images (first = main image, up to 5)
     type: image
     options:
-      multiple: true
+      multiple:
+        max: 5
   - name: desc_en
     label: Description (EN)
     type: rich-text
@@ -90,10 +91,11 @@ content:
     label: Which book in the series? (1, 2, 3)
     type: number
   - name: images
-    label: Images (first = cover, max 3)
+    label: Gallery images (first = main image, up to 5)
     type: image
     options:
-      multiple: true
+      multiple:
+        max: 5
   - name: desc_en
     label: Description (EN)
     type: rich-text
@@ -142,10 +144,11 @@ content:
     label: Which book in the series? (1, 2, 3)
     type: number
   - name: images
-    label: Images (first = cover, max 3)
+    label: Gallery images (first = main image, up to 5)
     type: image
     options:
-      multiple: true
+      multiple:
+        max: 5
   - name: desc_en
     label: Description (EN)
     type: rich-text
@@ -197,7 +200,7 @@ content:
     label: Title (VI)
     type: string
   - name: images
-    label: Images (first = cover, max 3)
+    label: Gallery images (first = main image, up to 3)
     type: image
     options:
       multiple: true
@@ -236,10 +239,39 @@ content:
     label: Title (VI)
     type: string
   - name: images
-    label: Images (first = cover)
+    label: Gallery images (unlimited)
     type: image
     options:
       multiple: true
+  - name: content_blocks
+    label: Content blocks (add text and image blocks in any order)
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{block_type}'
+    fields:
+    - name: block_type
+      label: Block type
+      type: select
+      options:
+        values:
+        - text
+        - image
+    - name: text_en
+      label: Text (EN)
+      type: rich-text
+    - name: text_ko
+      label: Text (KO)
+      type: rich-text
+    - name: text_vi
+      label: Text (VI)
+      type: rich-text
+    - name: images
+      label: Images (unlimited; for image blocks)
+      type: image
+      options:
+        multiple: true
   - name: desc_en
     label: Description (EN)
     type: rich-text
@@ -278,8 +310,14 @@ content:
       collection: categories
       value: '{name}'
       label: '{name}'
+  - name: images
+    label: Blog images (up to 3; displayed in a horizontal row)
+    type: image
+    options:
+      multiple:
+        max: 3
   - name: image
-    label: Cover image
+    label: Legacy cover image (for older posts)
     type: image
   - name: body
     label: Content
