@@ -27,7 +27,14 @@
   {
     "home": true,
     "title_en": "AEROVEXIS",
-    "link": "https://nvquynhu26.github.io/class5a/"
+    "images": [
+      "media/AEROVEXIS.png"
+    ],
+    "desc_en": "### Explore global airports and international flight routes through an interactive data visualization web project mapping worldwide aviation networks.\n\nSee how the world connects from above. This interactive **data visualization web project** explores **global airports** and **international flight routes**, turning complex aviation data into an intuitive visual network. Designed for effortless exploration, the platform highlights major aviation hubs, long-haul connections, and the intricate web of **worldwide air travel**.",
+    "desc_ko": "### 전 세계 공항 위치와 국제선 항공 노선을 직관적으로 탐색할 수 있는 인터랙티브 항공 네트워크 데이터 시각화 웹 프로젝트입니다.\n\n하늘길로 연결된 전 세계의 네트워크를 한눈에 살펴보세요. 본 웹사이트는 **전 세계 공항**과 **항공 노선** 데이터를 바탕으로 구축한 **인터랙티브 데이터 시각화 프로젝트**입니다. 복잡한 항공 운항 정보를 명확한 정보 디자인으로 풀어내어 주요 허브 공항의 위상과 국가 간 항공 연결망을 쉽고 흥미롭게 탐색할 수 있습니다.",
+    "desc_vi": "### Khám phá hệ thống sân bay và mạng lưới đường bay trên toàn thế giới qua website trực quan hóa dữ liệu hàng không tương tác, sinh động và dễ hiểu.\n\nKhám phá cách thế giới kết nối qua bầu trời. Đây là dự án web **trực quan hóa dữ liệu tương tác** giới thiệu hệ thống **sân bay** và **mạng lưới đường bay trên toàn thế giới**. Bằng cách chuyển hóa dữ liệu hàng không phức tạp thành hình ảnh trực quan, website giúp người xem dễ dàng quan sát các trung tâm trung chuyển lớn và sự liên kết giữa các quốc gia, châu lục.",
+    "link": "https://nvquynhu26.github.io/class5a/",
+    "keywords": "global airports map, international flight routes, aviation data visualization, worldwide air travel network, interactive flight map"
   },
   {
     "home": true,
