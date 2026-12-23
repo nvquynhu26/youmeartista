@@ -5,10 +5,16 @@
   "education": [
     {
       "title_en": "Ph.D. program, Visual Graphic Design",
-      "title_ko": "시각그래픽디자인 박사과정",
+      "title_ko": "시각디자인 박사과정",
       "title_vi": "Nghiên cứu sinh tiến sĩ Visual Graphic Design",
       "school": "Seoul National University of Science and Technology",
       "years": "2024-Recent"
+    },
+    {
+      "title_en": "M.A. Communication Design ",
+      "title_ko": "커뮤니케이션디자인 석사학위",
+      "school": "HongIk University",
+      "years": "2019-2023"
     }
   ]
 }
