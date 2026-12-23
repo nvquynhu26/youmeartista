@@ -32,6 +32,16 @@ content:
   - name: link
     label: Link
     type: string
+  - name: series
+    label: Series (type to create a new one)
+    type: select
+    options:
+      creatable: true
+      values:
+      - The Dictionary of Lost Memories
+  - name: volume
+    label: Book number (1, 2, 3...)
+    type: number
   list: true
 - name: journals
   label: Guided journals
@@ -63,6 +73,16 @@ content:
   - name: link
     label: Link
     type: string
+  - name: series
+    label: Series (type to create a new one)
+    type: select
+    options:
+      creatable: true
+      values:
+      - The Dictionary of Lost Memories
+  - name: volume
+    label: Book number (1, 2, 3...)
+    type: number
   list: true
 - name: notebooks
   label: Notebooks
@@ -94,6 +114,16 @@ content:
   - name: link
     label: Link
     type: string
+  - name: series
+    label: Series (type to create a new one)
+    type: select
+    options:
+      creatable: true
+      values:
+      - The Dictionary of Lost Memories
+  - name: volume
+    label: Book number (1, 2, 3...)
+    type: number
   list: true
 - name: dataviz
   label: Data visualization
