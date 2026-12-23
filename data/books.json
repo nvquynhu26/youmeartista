@@ -1,11 +1,14 @@
 [
-  {
-    "title_en": "Book 1: Whispers from the End of the World",
-    "title_ko": "추억의 사전",
-    "desc_en": "Some memories don't shout. They whisper.\n\nThe Dictionary of Lost Memories: The Whisper from the End of the World is an illustrated dictionary of memories, built from long conversations with a friend who grew up in southern Chile and now lives in Seoul. Her words became entries. Her memories became pictures.\n\nEach letter of the alphabet holds one word, its dictionary meaning and the personal memory behind it, set beside a full-page illustration. A thread of love, a bicycle ride, a family table, a radio on the kitchen counter, a night sky full of stars: small things, until you try to define them.\n\nInside you'll find:\n\nA prologue and a preface that introduce the dictionary\n27 illustrated entries from A to Z, each pairing a Spanish word with its English and Korean meaning and a personal definition\nIllustrated essays, Memories of Senses, on food, sound and home when life moves across the world\nAn epilogue and bold, colorful art throughout\nA bilingual English and Korean edition for readers of illustrated memoirs, language lovers, expats and anyone who has ever missed a place. A thoughtful gift for lovers of art, words and stories of belonging.",
-    "image": "media/cover.jpg",
-    "link": "https://www.amazon.com/Whispers-End-World-Korean-English-Illustrated-ebook/dp/B0HTZT7NGV/ref=sr_1_1?crid=2CVBZ33LNKW7M&dib=eyJ2IjoiMSJ9.s6mp_lKsg8soeCJwVfPySw.VYYlKSES5IUzav-0dveSROmxyPto_QUxDMwKalHeSIY&dib_tag=se&keywords=b0htzt7ngv&nsdOptOutParam=true&qid=1798017120&sprefix=%2Caps%2C320&sr=8-1&th=1",
-    "series": "The Dictionary of Lost Memories",
-    "volume": 1
-  }
+ {
+  "title_en": "Book 1: Whispers from the End of the World",
+  "title_ko": "추억의 사전",
+  "desc_en": "Some memories don't shout. They whisper.\n\nThe Dictionary of Lost Memories: The Whisper from the End of the World is an illustrated dictionary of memories, built from long conversations with a friend who grew up in southern Chile and now lives in Seoul. Her words became entries. Her memories became pictures.\n\nEach letter of the alphabet holds one word, its dictionary meaning and the personal memory behind it, set beside a full-page illustration. A thread of love, a bicycle ride, a family table, a radio on the kitchen counter, a night sky full of stars: small things, until you try to define them.\n\nInside you'll find:\n\nA prologue and a preface that introduce the dictionary  \n27 illustrated entries from A to Z, each pairing a Spanish word with its English and Korean meaning and a personal definition  \nIllustrated essays, Memories of Senses, on food, sound and home when life moves across the world  \nAn epilogue and bold, colorful art throughout  \nA bilingual English and Korean edition for readers of illustrated memoirs, language lovers, expats and anyone who has ever missed a place. A thoughtful gift for lovers of art, words and stories of belonging.",
+  "link": "https://www.amazon.com/Whispers-End-World-Korean-English-Illustrated-ebook/dp/B0HTZT7NGV/ref=sr_1_1?crid=2CVBZ33LNKW7M&dib=eyJ2IjoiMSJ9.s6mp_lKsg8soeCJwVfPySw.VYYlKSES5IUzav-0dveSROmxyPto_QUxDMwKalHeSIY&dib_tag=se&keywords=b0htzt7ngv&nsdOptOutParam=true&qid=1798017120&sprefix=%2Caps%2C320&sr=8-1&th=1",
+  "series": "The Dictionary of Lost Memories",
+  "images": [
+   "media/cover.jpg"
+  ],
+  "number": 1,
+  "home": true
+ }
 ]

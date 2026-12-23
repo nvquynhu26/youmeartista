@@ -1,6 +1,8 @@
 [
-  {
-    "title_en": "Hospital",
-    "image": "media/library-1.jpg"
-  }
+ {
+  "title_en": "Hospital",
+  "images": [
+   "media/library-1.jpg"
+  ]
+ }
 ]

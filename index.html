@@ -31,10 +31,10 @@ h2{font-size:clamp(20px,2vw,28px);font-weight:800;margin:56px 0 0}h3{font-size:1
 .tall{--c:clamp(145px,17vw,240px)}.wide{--c:clamp(250px,28vw,420px)}
 .th{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#0d0d0d;border-radius:6px}.tall .th{aspect-ratio:2/3}
 .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;margin:0}
-.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:center}.hero img{justify-self:end;max-height:70vh}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:center}.shot{justify-self:end}.shot img{max-height:70vh}.rich p,.body p{margin:0 0 14px}.f-pink{color:var(--pink)}.f-gold{color:var(--gold)}.f-blue{color:#6ab7ff}.f-green{color:#4fd18b}.f-big{font-size:1.45em;line-height:1.4}.f-small{font-size:.82em}
 .detail{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;margin-top:24px}.detail .pics img{display:block;width:100%;max-height:85vh;object-fit:contain;margin-bottom:16px}
 .tags span{display:inline-block;border:1px solid #444;border-radius:99px;padding:1px 12px;margin:0 6px 6px 0;font-size:12px;color:var(--gold)}
-@media(max-width:700px){main{padding-top:32px}.hero,.detail{grid-template-columns:1fr;gap:24px}.hero img{order:-1;justify-self:center;max-height:52vh}.wide{--c:78vw}.tall{--c:42vw}}
+@media(max-width:700px){main{padding-top:32px}.hero,.detail{grid-template-columns:1fr;gap:24px}.shot{order:-1;justify-self:center}.shot img{max-height:52vh}.wide{--c:78vw}.tall{--c:42vw}}
 .body{max-width:72ch}.body img{height:auto}.av{width:150px;height:150px;border-radius:50%;filter:invert(1)}
 footer{display:flex;justify-content:center;gap:28px;border-top:1px solid var(--line);padding-top:24px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
 footer a{width:22px;height:22px;background:#fff;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}footer a:hover{background:var(--pink)}
@@ -51,17 +51,18 @@ const T={
 en:{nav:['Books','Data Viz','Design','Blog','About'],books:'Books',journals:'Journals',notebooks:'Notebooks',dataviz:'Data Visualization',design:'Design',blog:'Blog',one:'Single titles',all:'View all',less:'Collapse',back:'Back',visit:'Visit',buy:'Amazon',set:'Goes with this book',none:'Coming soon',hi:"Hi, I'm YouMe",edu:'Education',th:'Theses',any:'All'},
 ko:{nav:['도서','데이터','디자인','블로그','소개'],books:'도서',journals:'저널',notebooks:'노트',dataviz:'데이터 시각화',design:'디자인',blog:'블로그',one:'단행본',all:'전체 보기',less:'접기',back:'뒤로',visit:'방문',buy:'Amazon',set:'함께 보는 구성',none:'준비 중',hi:'안녕하세요, YouMe입니다',edu:'학력',th:'논문',any:'전체'},
 vi:{nav:['Sách','Data Viz','Thiết kế','Blog','Về mình'],books:'Sách',journals:'Journal',notebooks:'Notebook',dataviz:'Data Visualization',design:'Thiết kế',blog:'Blog',one:'Sách riêng',all:'Xem tất cả',less:'Thu gọn',back:'Quay lại',visit:'Xem web',buy:'Amazon',set:'Đi kèm cuốn này',none:'Sắp ra mắt',hi:'Xin chào, mình là YouMe',edu:'Học vấn',th:'Luận văn',any:'Tất cả'}};
-let L='en',D={},open={};
+let L='en',D={},open={},slide=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const x=(o,k)=>o[k+'_'+L]||o[k+'_en']||o[k]||'';
-const md=s=>window.marked?marked.parse(s||''):esc(s);
+const md=s=>(window.marked?marked.parse(s||'',{breaks:true}):esc(s)).replace(/\\?\[(pink|gold|blue|green|big|small)\\?\]([\s\S]*?)\\?\[\/\1\\?\]/g,'<span class="f-$1">$2</span>');
+const plain=s=>md(s).replace(/<[^>]*>/g,' ');
 const arr=k=>Array.isArray(D[k])?D[k]:[];
 const key=s=>String(s||'').trim().toLowerCase();
 const items=k=>arr(k).map((o,i)=>({...o,i,k}));
-const pics=o=>{const a=[o.image,...(o.gallery||[])].filter(Boolean);return o.k=='design'||o.k=='blog'?a:a.slice(0,3)};
+const pics=o=>{const a=[].concat(o.images||[],o.image||[],o.gallery||[]).filter(Boolean);return o.k=='design'||o.k=='blog'?a:a.slice(0,3)};
 const meta=o=>[o.date,o.category].filter(Boolean).join(', ');
-const card=o=>`<a href="#item/${o.k}/${o.i}">${pics(o)[0]?`<img class="th" src="${esc(pics(o)[0])}" alt="${esc(x(o,'title'))}" loading="lazy">`:'<div class="th"></div>'}<h3>${esc(x(o,'title'))}</h3><p class="m clamp">${esc(o.k=='blog'?meta(o):x(o,'desc'))}</p></a>`;
+const card=o=>`<a href="#item/${o.k}/${o.i}">${pics(o)[0]?`<img class="th" src="${esc(pics(o)[0])}" alt="${esc(x(o,'title'))}" loading="lazy">`:'<div class="th"></div>'}<h3>${esc(x(o,'title'))}</h3><p class="m clamp">${o.k=='blog'?esc(meta(o)):plain(x(o,'desc'))}</p></a>`;
 function row(id,label,list,more){const t=T[L],a=open[id],tall=/^(books|journals|notebooks)/.test(id);
 return `<div class="bar"><h3>${esc(label)}</h3><div class="ctl">${a?'':`<button data-go="-1" data-r="${id}" aria-label="Previous">‹</button><button data-go="1" data-r="${id}" aria-label="Next">›</button>`}${more?`<a href="#${more}">${t.all}</a>`:`<button data-all="${id}">${a?t.less:t.all}</button>`}</div></div><div id="r-${id}" class="row ${tall?'tall':'wide'} ${a?'all':''}">${list.map(card).join('')}</div>`}
 function shelf(k){const list=items(k),g={};list.forEach(o=>(g[key(o.series)]=g[key(o.series)]||[]).push(o));
@@ -70,10 +71,10 @@ if(g[''])h+=row(k+'x',T[L].one,g['']);return `<section id="s-${k}"><h2>${T[L][k]
 const posts=()=>items('blog').sort((a,b)=>String(b.date||'').localeCompare(a.date||''));
 function detail(k,i){const t=T[L],o=items(k)[i];if(!o)return `<p>${t.none}</p>`;
 const back=`<button class="btn" data-back>← ${t.back}</button>`;
-if(k=='blog')return `${back}<div class="body"><h1>${esc(o.title)}</h1><p class="m">${esc(meta(o))}</p>${o.image?`<img src="${esc(o.image)}" alt="">`:''}${md(o.body)}</div>`;
+if(k=='blog')return `${back}<div class="body"><h1>${esc(o.title)}</h1><p class="m">${esc(meta(o))}</p>${pics(o)[0]?`<img src="${esc(pics(o)[0])}" alt="">`:''}${md(o.body)}</div>`;
 const set=o.series&&o.number?['books','journals','notebooks'].filter(a=>a!=k).flatMap(items).filter(a=>key(a.series)==key(o.series)&&a.number==o.number):[];
 const link=o.link?`<p><a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener">${k=='dataviz'||k=='design'?t.visit:t.buy} ↗</a></p>`:'';
-return `${back}<div class="detail"><div class="pics">${pics(o).map(p=>`<img src="${esc(p)}" alt="${esc(x(o,'title'))}">`).join('')}</div><div><h1>${esc(x(o,'title'))}</h1>${o.series?`<p class="m">${esc(o.series)}${o.number?', Book '+esc(o.number):''}</p>`:''}<p style="white-space:pre-line">${esc(x(o,'desc'))}</p><div class="tags">${String(o.keywords||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('')}</div>${link}${set.length?`<h2>${t.set}</h2><div class="row tall" style="margin-top:12px">${set.map(card).join('')}</div>`:''}</div></div>`}
+return `${back}<div class="detail"><div class="pics">${pics(o).map(p=>`<img src="${esc(p)}" alt="${esc(x(o,'title'))}">`).join('')}</div><div><h1>${esc(x(o,'title'))}</h1>${o.series?`<p class="m">${esc(o.series)}${o.number?', Book '+esc(o.number):''}</p>`:''}<div class="rich">${md(x(o,'desc'))}</div><div class="tags">${String(o.keywords||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('')}</div>${link}${set.length?`<h2>${t.set}</h2><div class="row tall" style="margin-top:12px">${set.map(card).join('')}</div>`:''}</div></div>`}
 function render(){const t=T[L],[p,a,b]=location.hash.slice(1).split('/'),cur=p=='item'?({journals:'books',notebooks:'books',dataviz:'data'}[a]||a):p;
 document.documentElement.lang=L;
 $('nav').innerHTML=N.map((n,j)=>`<a href="#${n}" ${n==cur?'aria-current="page"':''}>${t.nav[j]}</a>`).join('');
@@ -85,12 +86,16 @@ else if(p=='data'||p=='design'){const k=p=='data'?'dataviz':'design';h=`<h1>${t[
 else if(p=='blog'){const c=a?decodeURIComponent(a):'',cs={};posts().forEach(o=>{if(key(o.category))cs[key(o.category)]=o.category.trim()});
 h=`<h1>Blog</h1><div class="ctl" style="flex-wrap:wrap;margin-bottom:24px">${[['',t.any],...Object.entries(cs)].map(([k,v])=>`<a href="#blog${k?'/'+encodeURIComponent(k):''}" style="${k==c?'border-color:var(--pink);color:var(--pink)':''}">${esc(v)}</a>`).join('')}</div><div class="row wide all">${posts().filter(o=>!c||key(o.category)==c).map(card).join('')||`<p class="m">${t.none}</p>`}</div>`}
 else if(p=='about'){const o=D.about||{};h=`<img class="av" src="media/profile.png" alt="YouMe"><h1>${t.hi}</h1><div class="body">${md(x(o,'bio'))}${[['education',t.edu],['theses',t.th]].map(([k,l])=>(o[k]||[]).length?`<h2>${l}</h2>`+o[k].map(e=>`<h3>${esc(x(e,'title'))}</h3><p class="m">${esc([e.school,e.years,e.year].filter(Boolean).join(', '))}</p>${md(x(e,'desc'))}${e.file?`<a class="btn" href="${esc(e.file)}" target="_blank" rel="noopener">PDF ↗</a>`:''}`).join(''):'').join('')}</div>`}
-else{const b0=items('books')[0];h=b0?`<div class="hero"><div><h1>${esc(x(b0,'title'))}</h1><p class="m">${esc(x(b0,'desc'))}</p><a class="btn" href="#item/books/0">→</a></div>${pics(b0)[0]?`<img src="${esc(pics(b0)[0])}" alt="${esc(x(b0,'title'))}">`:''}</div>`:'';
-[['books',items('books'),'books'],['dataviz',items('dataviz'),'data'],['design',items('design'),'design'],['blog',posts(),'blog']].forEach(([k,l,to])=>{if(l.length)h+=row(k,t[k],l,to)})}
+else{let top=['books','journals','notebooks'].flatMap(items).filter(o=>o.home);if(!top.length)top=['books','journals'].flatMap(k=>items(k).slice(0,1));
+const n=top.length,o=top[((slide%n)+n)%n];
+h=o?`<div class="hero"><div><h1>${esc(x(o,'title'))}</h1><p class="m clamp">${plain(x(o,'desc'))}</p><p><a class="btn" href="#item/${o.k}/${o.i}">→</a></p>${n>1?`<div class="ctl"><button data-slide="-1" aria-label="Previous">‹</button><button data-slide="1" aria-label="Next">›</button></div>`:''}</div>${pics(o)[0]?`<a class="shot" href="#item/${o.k}/${o.i}"><img src="${esc(pics(o)[0])}" alt="${esc(x(o,'title'))}"></a>`:''}</div>`:'';
+const fav=k=>{const f=items(k).filter(o=>o.home);return f.length?f:items(k)};
+[['books',items('books'),'books'],['dataviz',fav('dataviz'),'data'],['design',items('design'),'design'],['blog',posts(),'blog']].forEach(([k,l,to])=>{if(l.length)h+=row(k,t[k],l,to)})}
 $('main').innerHTML=h}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.l){L=d.l;render()}else if(d.all){open[d.all]=!open[d.all];render();$('r-'+d.all).scrollIntoView({block:'center'})}
 else if(d.go){const r=$('r-'+d.r);r.scrollBy({left:d.go*r.clientWidth*.85,behavior:'smooth'})}
+else if(d.slide){slide+=+d.slide;render()}
 else if(d.jump)$('s-'+d.jump).scrollIntoView({behavior:'smooth'});
 else if('back' in d){history.length>1?history.back():location.hash='home'}
 else if(b.id=='top')scrollTo({top:0,behavior:'smooth'})});
