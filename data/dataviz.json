@@ -16,7 +16,7 @@
     "home": true,
     "title_en": "Global Life Expectancy",
     "images": [
-      "media/Life_expectancy.png"
+      "media/Life_expectancy.jpg"
     ],
     "desc_en": "### Explore global life expectancy, birth rates, and death rates through an interactive data visualization web app uncovering worldwide demographic trends.  \n\nTurn complex global numbers into clear visual stories. This interactive **data visualization web project** explores **global life expectancy**, **birth rates**, and **death rates** across countries and regions. By combining **demographic statistics** with clean, intuitive visual design, the platform helps users quickly identify population growth patterns, healthcare shifts, and aging trends around the world.",
     "desc_ko": "### 전 세계 기대수명, 출생률, 사망률 데이터를 한눈에 탐색하고 인구 통계적 변화를 분석하는 인터랙티브 데이터 시각화 웹 프로젝트입니다.  \n  \n복잡한 전 세계 인구 데이터를 직관적인 시각적 스토리로 풀어냅니다. 본 웹사이트는 각국의 **기대수명(평균 수명)**, **출생률**, **사망률**을 비교·분석할 수 있는 **인터랙티브 데이터 시각화 프로젝트**입니다. 깔끔한 UI와 명확한 정보 디자인을 통해 국가별 인구 구조 변화, 고령화 추세, 보건 환경의 흐름을 손쉽게 파악할 수 있습니다.",
