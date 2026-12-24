@@ -5,20 +5,20 @@
     "date": "2026-12-23",
     "category": "Data visualization",
     "keywords": "Data Visualization, Visual Storytelling, Interactive Design, 데이터 시각화, 시각적 스토리텔링, 인터랙티브 디자인, ",
-    "image": "media/data_viz1.jpg",
+    "image": "media/Seoultech.png",
     "content_blocks": [
       {
         "text_en": "When people think about graphic design, they usually picture posters, brand identities, or editorial layouts. For a long time, that was my world too. Lately, however, my work has shifted toward a different kind of canvas: the browser, where design meets code and raw data becomes something you can actually feel and explore.\n\nOver the past year, I have been experimenting with **interactive data visualization** as a way to answer questions that traditional spreadsheets simply cannot. Numbers alone rarely move people. A table with ten thousand rows of airport coordinates or mortality rates tells a fact, yet it rarely tells a story. My goal in building web-based visual experiments is to bridge that gap- using typography, color, hierarchy, and interaction to make complex systems immediately legible.",
         "text_ko": "보통 그래픽 디자인을 떠올리면 포스터, 브랜드 아이덴티티, 편집 레이아웃 같은 결과물을 생각하기 쉽습니다. 저 역시 오랫동안 그 세계 안에서 작업해 왔습니다. 하지만 최근 저의 작업 무대는 조금 다른 캔버스, 바로 '웹 브라우저'로 옮겨가고 있습니다. 디자인과 코드가 만나고, 차가운 데이터가 사용자가 직접 탐색하고 느낄 수 있는 경험으로 바뀌는 공간입니다.\n\n지난 시간 동안 저는 기존의 엑셀 시트나 통계표만으로는 답하기 어려운 질문들을 풀기 위해 **인터랙티브 데이터 시각화**를 꾸준히 실험해 왔습니다. 숫자 그 자체는 좀처럼 사람의 마음을 움직이지 못합니다. 수만 줄의 공항 좌표나 국가별 사망률 표는 사실을 전달할 수는 있어도, 이야기를 들려주지는 않기 때문입니다. 제가 웹 기반 시각화 프로젝트를 만드는 이유는 타이포그래피, 색채, 위계, 그리고 인터랙션을 활용해 복잡한 시스템이 한눈에 읽히도록 그 간극을 메우기 위함입니다.",
         "images": [
-          "media/data_viz1.jpg"
+          "media/Vangogh_gram.jpg"
         ]
       },
       {
         "text_en": "**Why Start with Questions, Not Charts?**\n\nEvery project I publish starts with a curiosity rather than a specific chart type. When I built **Van Gogh Color Psychology**, I wasn't trying to create another digital gallery. I wanted to see if color could act as a timeline of a painter's emotional state—comparing the calm blues against the turbulent yellows across his career.\n\nThat same mindset guided my demographic and network projects:\n\n- **Global Demographics:** Visualizing life expectancy alongside birth and death rates reveals quiet shifts in global health and aging societies much faster than reading policy reports.\n- **Aviation Networks:** Mapping airports and flight routes turns abstract logistics into an organic web, showing how geography and economy pull distant cities closer together.\n- **SeoulTech Academic Universe:** Transforming university thesis records into a 3D interactive cosmos allows students and researchers to wander through knowledge spatially, discovering unexpected overlaps between disciplines.\n\n> \"Good data visualization does not simplify the truth; it organizes complexity so the human eye can finally recognize the pattern.\"",
         "text_ko": "## 왜 차트가 아닌 질문에서 시작하는가?\n\n제가 공개하는 모든 프로젝트는 특정한 그래프 형식이 아니라 하나의 호기심에서 출발합니다. **반 고흐 색채 심리 프로젝트**를 기획할 때도 단순히 또 하나의 디지털 갤러리를 만들고 싶었던 것은 아니었습니다. 색채가 화가의 감정 변화를 보여주는 타임라인이 될 수 있을지, 차분한 푸른색과 격동적인 노란색의 대비를 통해 그의 내면을 읽을 수 있을지 궁금했습니다.\n\n인구 통계와 네트워크 프로젝트 역시 같은 문제의식에서 시작되었습니다.\n\n- **세계 인구 통계:** 기대수명, 출생률, 사망률을 나란히 시각화하면 두꺼운 정책 보고서를 읽을 때보다 훨씬 빠르게 글로벌 보건 환경의 변화와 고령화 흐름을 포착할 수 있습니다.\n- **글로벌 항공 네트워크:** 전 세계 공항과 항공 노선을 지도 위에 펼쳐 놓으면 추상적인 물류 데이터가 하나의 유기적인 신경망처럼 다가오며, 먼 도시들이 어떻게 연결되어 있는지 직관적으로 드러납니다.\n- **SeoulTech Academic Universe:** 대학 내 학위 논문 데이터를 3차원 우주로 재구성함으로써, 학생과 연구자들이 지식을 공간적으로 유영하며 전공 간의 예상치 못한 연결고리를 발견하도록 돕습니다.\n\n> \"좋은 데이터 시각화는 진실을 단순화하는 것이 아니라, 인간의 눈이 패턴을 알아볼 수 있도록 복잡성을 정돈하는 작업입니다.\"",
         "images": [
-          "media/data_viz2.jpg"
+          "media/AEROVEXIS.jpg"
         ]
       },
       {
