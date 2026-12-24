@@ -433,4 +433,22 @@ content:
   - name: contact_key
     label: Contact form key (from web3forms.com)
     type: string
+- name: social
+  label: Social links
+  type: file
+  path: data/social.json
+  format: json
+  fields:
+  - name: amazon
+    label: Amazon link (empty = hide icon)
+    type: string
+  - name: pinterest
+    label: Pinterest link (empty = hide icon)
+    type: string
+  - name: youtube
+    label: Youtube link (empty = hide icon)
+    type: string
+  - name: instagram
+    label: Instagram link (empty = hide icon)
+    type: string
  
