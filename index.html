@@ -131,6 +131,6 @@ onhashchange=e=>{pos[last]=scrollY;last=location.hash;render();scrollTo(0,last.s
 onscroll=()=>{$('top').hidden=scrollY<500};
 history.scrollRestoration='manual';
 const F='https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/';
-$('foot').innerHTML=[['Amazon','amazon','https://www.amazon.com/author/youmeartista'],['Pinterest','pinterest','https://pinterest.com/youmeartista/'],['YouTube','youtube','https://www.youtube.com/@youmeartista'],['Instagram','instagram','https://www.instagram.com/youme.artista/']].map(([n,i,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}" style="--i:url(${F+i}.svg)"></a>`).join('')+`<a class="mail" href="#contact" aria-label="Contact" title="Contact" style="--i:url(${F.replace('brands','solid')}envelope.svg)"></a>`;
-Promise.all(K.map(k=>fetch('data/'+k+'.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>D[k]=v).catch(()=>{}))).then(render);
+const foot=()=>{const S=D.social||{};$('foot').innerHTML=['Amazon','Pinterest','YouTube','Instagram'].map(n=>{const k=n.toLowerCase(),u=S[k];return u?`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}" title="${n}" style="--i:url(${F+k}.svg)"></a>`:''}).join('')+`<a class="mail" href="#contact" aria-label="Contact" title="Contact" style="--i:url(${F.replace('brands','solid')}envelope.svg)"></a>`;};
+Promise.all([...K,'social'].map(k=>fetch('data/'+k+'.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>D[k]=v).catch(()=>{}))).then(()=>{foot();render()});
 </script></body></html>
