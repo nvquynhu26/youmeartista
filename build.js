@@ -13,6 +13,7 @@ vi:['YouMe (유미) | youmeartista: sách, data visualization, thiết kế','We
 const pages=[{path:'',route:'',t:HOME,body:HOME}];
 const sec={books:['Books','도서','Sách'],data:['Data Visualization','데이터 시각화','Data Visualization'],design:['Design','디자인','Thiết kế'],blog:['Blog','블로그','Blog'],about:['About YouMe','YouMe 소개','Về YouMe']};
 const about=read('about');
+const DESC={"books": ["Illustrated books by YouMe: a bilingual Korean and English illustrated dictionary of memories, with a companion guided journal and notebooks.", "유미(YouMe)의 그림책: 추억을 담은 한영 이중언어 그림 사전과 함께 쓰는 가이드 저널, 노트.", "Sách minh họa của YouMe: từ điển ký ức song ngữ Hàn Anh có tranh, cùng guided journal và notebook đi kèm."], "data": ["Interactive data visualization by YouMe: data art and web projects on Van Gogh’s colors, global life expectancy, flight routes and academic research.", "유미(YouMe)의 인터랙티브 데이터 시각화: 반 고흐의 색채, 세계 기대수명, 항공 노선, 학술 연구를 다루는 데이터 아트 웹 프로젝트.", "Data visualization tương tác của YouMe: các dự án web và data art về màu sắc Van Gogh, tuổi thọ thế giới, đường bay và nghiên cứu học thuật."], "design": ["Graphic design portfolio of YouMe: poster design, brochure design and other 2D visual projects.", "유미(YouMe)의 그래픽 디자인 포트폴리오: 포스터, 브로슈어 등 2D 시각 디자인 작업.", "Portfolio thiết kế đồ họa của YouMe: thiết kế poster, brochure và các dự án thị giác 2D."], "blog": ["Blog by YouMe about data visualization, design study and language learning.", "데이터 시각화, 디자인 공부, 언어 학습에 관한 유미(YouMe)의 블로그.", "Blog của YouMe về data visualization, học thiết kế và học ngoại ngữ."], "about": ["About YouMe (youmeartista): illustrated books, data visualization and graphic design.", "유미(YouMe, youmeartista) 소개: 그림책, 데이터 시각화, 그래픽 디자인.", "Giới thiệu về YouMe (youmeartista): sách minh họa, data visualization và thiết kế đồ họa."]};
 const used=new Set();
 for(const [r,n] of Object.entries(sec))pages.push({path:r,route:r,name:n});
 for(const k of ['books','journals','notebooks','dataviz','design','blog'])read(k).forEach((o,i)=>{
@@ -23,9 +24,9 @@ for(const pg of pages)for(const [j,l] of LANGS.entries()){
  const o=pg.o,x=(a,k)=>a[k+'_'+l]||a[k+'_en']||a[k]||'';
  let title,text;
  if(o){title=x(o,'title');text=clean(x(o,'desc')||o.body||(o.content_blocks||[]).map(b=>x(b,'text')).join('\n'));title+=' | youmeartista'}
- else if(pg.name){title=pg.name[j]+' | youmeartista';text=pg.route=='about'?clean(x(about,'bio')):HOME[l][1]}
+ else if(pg.name){title=pg.name[j]+' | youmeartista';text=DESC[pg.route][j]}
  else{[title,text]=HOME[l]}
- const desc=(text||HOME[l][1]).replace(/\s+/g,' ').slice(0,155);
+ const desc=(text||HOME[l][1]).replace(/\s+/g,' ').slice(0,200);
  const img=o&&([].concat(o.images||[],o.image||[])[0])||'media/cover.jpg';
  const ld=pg.route==''?{'@context':'https://schema.org','@graph':[{'@type':'WebSite',name:'youmeartista',alternateName:['YouMe','유미','YouMe Artista'],url:SITE+'/'},{'@type':'Person',name:'YouMe',alternateName:['유미','youmeartista','youme.artista'],url:SITE+'/',image:SITE+'/media/profile.png',sameAs:['https://www.amazon.com/author/youmeartista','https://pinterest.com/youmeartista/','https://www.youtube.com/@youmeartista','https://www.instagram.com/youme.artista/']}]}:{'@context':'https://schema.org','@type':pg.k=='books'?'Book':pg.k=='blog'?'BlogPosting':'CreativeWork',name:o?x(o,'title'):title,author:{'@type':'Person',name:'YouMe',alternateName:'유미',url:SITE+'/'},image:encodeURI(SITE+'/'+img.replace(/^\//,''))};
  const head=`<base href="/">
