@@ -7,9 +7,9 @@ for(const d of ['data','media'])fs.cpSync(d,'dist/'+d,{recursive:true});
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const clean=s=>String(s||'').replace(/\[\/?(pink|gold|blue|green|big|small)\]/g,'').replace(/<[^>]*>/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_#>`\\]+/g,'').trim();
 const slug=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/đ/g,'d').replace(/[^a-z0-9가-힣]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
-const HOME={en:['youmeartista | Books, data visualization and design by YouMe','Portfolio of YouMe: illustrated books, guided journals, data visualizations, graphic design and a blog.'],
-ko:['youmeartista | YouMe의 책, 데이터 시각화, 디자인','YouMe의 포트폴리오: 일러스트 도서, 가이드 저널, 데이터 시각화, 그래픽 디자인, 블로그.'],
-vi:['youmeartista | Sách, data visualization và thiết kế của YouMe','Portfolio của YouMe: sách minh họa, guided journal, data visualization, thiết kế đồ họa và blog.']};
+const HOME={en:['YouMe (유미) | youmeartista: books, data visualization, design','Official website of YouMe (유미, youmeartista): illustrated books, guided journals, data visualizations, graphic design and a blog.'],
+ko:['유미 (YouMe) 작가 | youmeartista: 책, 데이터 시각화, 디자인','유미(YouMe, youmeartista)의 공식 웹사이트: 일러스트 도서, 가이드 저널, 데이터 시각화, 그래픽 디자인, 블로그.'],
+vi:['YouMe (유미) | youmeartista: sách, data visualization, thiết kế','Website chính thức của YouMe (유미, youmeartista): sách minh họa, guided journal, data visualization, thiết kế đồ họa và blog.']};
 const pages=[{path:'',route:'',t:HOME,body:HOME}];
 const sec={books:['Books','도서','Sách'],data:['Data Visualization','데이터 시각화','Data Visualization'],design:['Design','디자인','Thiết kế'],blog:['Blog','블로그','Blog'],about:['About YouMe','YouMe 소개','Về YouMe']};
 const about=read('about');
@@ -27,7 +27,7 @@ for(const pg of pages)for(const [j,l] of LANGS.entries()){
  else{[title,text]=HOME[l]}
  const desc=(text||HOME[l][1]).replace(/\s+/g,' ').slice(0,155);
  const img=o&&([].concat(o.images||[],o.image||[])[0])||'media/cover.jpg';
- const ld=pg.route==''?{'@context':'https://schema.org','@type':'WebSite',name:'youmeartista',url:SITE+'/'}:{'@context':'https://schema.org','@type':pg.k=='books'?'Book':pg.k=='blog'?'BlogPosting':'CreativeWork',name:o?x(o,'title'):title,author:{'@type':'Person',name:'YouMe'},image:encodeURI(SITE+'/'+img.replace(/^\//,''))};
+ const ld=pg.route==''?{'@context':'https://schema.org','@graph':[{'@type':'WebSite',name:'youmeartista',alternateName:['YouMe','유미','YouMe Artista'],url:SITE+'/'},{'@type':'Person',name:'YouMe',alternateName:['유미','youmeartista','youme.artista'],url:SITE+'/',image:SITE+'/media/profile.png',sameAs:['https://www.amazon.com/author/youmeartista','https://pinterest.com/youmeartista/','https://www.youtube.com/@youmeartista','https://www.instagram.com/youme.artista/']}]}:{'@context':'https://schema.org','@type':pg.k=='books'?'Book':pg.k=='blog'?'BlogPosting':'CreativeWork',name:o?x(o,'title'):title,author:{'@type':'Person',name:'YouMe',alternateName:'유미',url:SITE+'/'},image:encodeURI(SITE+'/'+img.replace(/^\//,''))};
  const head=`<base href="/">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
