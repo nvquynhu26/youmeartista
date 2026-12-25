@@ -451,4 +451,13 @@ content:
   - name: instagram
     label: Instagram link (empty = hide icon)
     type: string
+- name: settings
+  label: Site settings
+  type: file
+  path: data/settings.json
+  format: json
+  fields:
+  - name: show_vi
+    label: Show Vietnamese (VN) on the website
+    type: boolean
  
