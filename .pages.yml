@@ -252,43 +252,43 @@ content:
   - name: desc_vi
     label: Description (VI)
     type: rich-text
-  - name: content_blocks
-    label: Page layout (add blocks, drag to reorder)
+  - name: rows
+    label: Page layout · add rows (top to bottom)
     type: object
     list:
       collapsible:
         collapsed: true
-        summary: Block {index} · {fields.width}
+        summary: Row {index}
     fields:
-    - name: width
-      label: Width
-      type: select
-      options:
-        values:
-        - 1 column (full width)
-        - 2 columns (half)
-        - 3 columns (one third)
-    - name: images
-      label: Photos (optional)
-      type: image
-      options:
-        multiple: true
-    - name: photo
-      label: Photo position
-      type: select
-      options:
-        values:
-        - Below text
-        - Above text
-    - name: text_en
-      label: Text · English
-      type: rich-text
-    - name: text_ko
-      label: Text · 한국어
-      type: rich-text
-    - name: text_vi
-      label: Text · Tiếng Việt
-      type: rich-text
+    - name: columns
+      label: Columns in this row (1 to 3, left to right)
+      type: object
+      list:
+        min: 1
+        max: 3
+        collapsible:
+          collapsed: false
+          summary: Column {index} · {fields.type}
+      fields:
+      - name: type
+        label: This column is
+        type: select
+        options:
+          values:
+          - Text
+          - Image
+      - name: image
+        label: Image (if Image)
+        type: image
+      - name: text_en
+        label: Text · English
+        type: rich-text
+      - name: text_ko
+        label: Text · 한국어
+        type: rich-text
+      - name: text_vi
+        label: Text · Tiếng Việt
+        type: rich-text
   - name: link
     label: Link
     type: string
@@ -327,43 +327,43 @@ content:
   - name: image
     label: Cover image
     type: image
-  - name: content_blocks
-    label: Page layout (add blocks, drag to reorder)
+  - name: rows
+    label: Page layout · add rows (top to bottom)
     type: object
     list:
       collapsible:
         collapsed: true
-        summary: Block {index} · {fields.width}
+        summary: Row {index}
     fields:
-    - name: width
-      label: Width
-      type: select
-      options:
-        values:
-        - 1 column (full width)
-        - 2 columns (half)
-        - 3 columns (one third)
-    - name: images
-      label: Photos (optional)
-      type: image
-      options:
-        multiple: true
-    - name: photo
-      label: Photo position
-      type: select
-      options:
-        values:
-        - Below text
-        - Above text
-    - name: text_en
-      label: Text · English
-      type: rich-text
-    - name: text_ko
-      label: Text · 한국어
-      type: rich-text
-    - name: text_vi
-      label: Text · Tiếng Việt
-      type: rich-text
+    - name: columns
+      label: Columns in this row (1 to 3, left to right)
+      type: object
+      list:
+        min: 1
+        max: 3
+        collapsible:
+          collapsed: false
+          summary: Column {index} · {fields.type}
+      fields:
+      - name: type
+        label: This column is
+        type: select
+        options:
+          values:
+          - Text
+          - Image
+      - name: image
+        label: Image (if Image)
+        type: image
+      - name: text_en
+        label: Text · English
+        type: rich-text
+      - name: text_ko
+        label: Text · 한국어
+        type: rich-text
+      - name: text_vi
+        label: Text · Tiếng Việt
+        type: rich-text
   - name: keywords
     label: Keywords (separate with commas)
     type: string
