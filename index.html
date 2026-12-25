@@ -60,6 +60,9 @@ footer a.mail:hover{background:var(--pink)}
 .htxt .clamp{flex:none;-webkit-line-clamp:3}.htxt .ctl{flex:none;padding-top:18px}
 .hero .shot{display:block;width:100%;height:100%;min-height:0}.hero .shot img{width:100%;height:100%;max-height:none;object-fit:contain;object-position:right center}
 @media(max-width:700px){.hero{height:auto;grid-template-rows:46vh 250px;gap:20px}.htxt h1{font-size:26px;margin-bottom:10px}.htxt .clamp{-webkit-line-clamp:2}.hero .shot img{object-position:center}}
+.about{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:6vw;max-width:1200px;margin:auto;align-items:start}.about aside{text-align:center;position:sticky;top:32px}.about .av{display:block;width:clamp(160px,18vw,240px);height:auto;aspect-ratio:1;margin:0 auto 24px}.about h1{font-size:clamp(26px,2.8vw,42px)}.about .body{max-width:none}.about .body>h2:first-child{margin-top:0}
+@media(max-width:800px){.about{grid-template-columns:1fr;gap:28px}.about aside{position:static}}
+footer{flex-wrap:wrap}.copy{width:100%;margin:0;text-align:center;color:#777;font-size:11px}
 </style></head><body>
 <header class="w"><a class="logo" href="#home">youmeartista</a><nav id="nav"></nav><div id="lang"></div></header>
 <main class="w" id="main"></main>
@@ -80,7 +83,8 @@ let L=window.LANG||'en',D={},open={},slide=0,heroTimer=null;
 const imgSrc=p=>p||'';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const x=(o,k)=>o[k+'_'+L]||o[k+'_en']||o[k]||o[k+'_vi']||o[k+'_ko']||'';
+const viOn=()=>D.settings?.show_vi!==false;
+const x=(o,k)=>o[k+'_'+L]||o[k+'_en']||o[k]||(viOn()&&o[k+'_vi'])||o[k+'_ko']||'';
 const md=s=>(window.marked?marked.parse(s||'',{breaks:true}):esc(s)).replace(/\\?\[(pink|gold|blue|green|big|small)\\?\]([\s\S]*?)\\?\[\/\1\\?\]/g,'<span class="f-$1">$2</span>');
 const plain=s=>md(s).replace(/<[^>]*>/g,' ');
 const arr=k=>Array.isArray(D[k])?D[k]:[];
@@ -106,10 +110,10 @@ function heroHTML(){const top=featured(),n=top.length;if(!n)return '';const o=to
 return `<div class="hero"><div class="htxt"><div class="grow"><h1>${esc(x(o,'title'))}</h1><p class="m clamp">${plain(x(o,'desc'))}</p></div><div class="ctl"><a href="#item/${o.k}/${o.i}" aria-label="Open">→</a>${n>1?`<button data-slide="-1" aria-label="Previous">‹</button><button data-slide="1" aria-label="Next">›</button>`:''}</div></div>${src?`<a class="shot" href="#item/${o.k}/${o.i}"><img src="${esc(src)}" alt="${esc(x(o,'title'))}"></a>`:''}</div>`}
 const turn=d=>{slide+=d;const el=$('hero');if(el)el.innerHTML=heroHTML()};
 const route=()=>location.hash.slice(1)||window.ROUTE||'';
-function render(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}const t=T[L],[p,a,b]=route().split('/'),cur=p=='item'?({journals:'books',notebooks:'books',dataviz:'data'}[a]||a):p;
+function render(){if(L=='vi'&&!viOn())L='en';if(heroTimer){clearInterval(heroTimer);heroTimer=null}const t=T[L],[p,a,b]=route().split('/'),cur=p=='item'?({journals:'books',notebooks:'books',dataviz:'data'}[a]||a):p;
 document.documentElement.lang=L;
 $('nav').innerHTML=N.map((n,j)=>`<a href="#${n}" ${n==cur?'aria-current="page"':''}>${t.nav[j]}</a>`).join('');
-$('lang').innerHTML=[['en','EN'],['ko','KO'],['vi','VN']].map(([k,l])=>`<button data-l="${k}" aria-pressed="${k==L}">${l}</button>`).join('');
+$('lang').innerHTML=[['en','EN'],['ko','KO'],['vi','VN']].filter(([k])=>k!='vi'||viOn()).map(([k,l])=>`<button data-l="${k}" aria-pressed="${k==L}">${l}</button>`).join('');
 let h;
 if(p=='contact'){const c=C[L],k=(D.about||{}).contact_key;h=`<h1>${c[0]}</h1><p class="intro">${INTRO[L]}</p>${k?`<form class="contact"><input name="name" placeholder="${c[1]}" aria-label="${c[1]}" required><input name="email" type="email" placeholder="${c[2]}" aria-label="${c[2]}" required><textarea name="message" rows="6" placeholder="${c[3]}" aria-label="${c[3]}" required></textarea><input type="checkbox" name="botcheck" tabindex="-1" style="display:none"><button class="btn">${c[4]}</button><p id="sent" role="status"></p></form>`:`<p class="m">${t.none}</p>`}`}
 else if(p=='item')h=detail(a,+b);
@@ -117,7 +121,7 @@ else if(p=='books')h=`<h1>${t.books}</h1>${sub('books')}<div class="ctl">${['boo
 else if(p=='data'||p=='design'){const k=p=='data'?'dataviz':'design';h=`<h1>${t[k]}</h1>${sub(p)}<div class="row wide all">${items(k).map(card).join('')}</div>`}
 else if(p=='blog'){const c=a?decodeURIComponent(a):'',cs={};posts().forEach(o=>{if(key(o.category))cs[key(o.category)]=o.category.trim()});
 h=`<h1>Blog</h1>${sub('blog')}<div class="ctl" style="flex-wrap:wrap;margin-bottom:24px">${[['',t.any],...Object.entries(cs)].map(([k,v])=>`<a href="#blog${k?'/'+encodeURIComponent(k):''}" style="${k==c?'border-color:var(--pink);color:var(--pink)':''}">${esc(v)}</a>`).join('')}</div><div class="row wide all">${posts().filter(o=>!c||key(o.category)==c).map(card).join('')||`<p class="m">${t.none}</p>`}</div>`}
-else if(p=='about'){const o=D.about||{};h=`<img class="av" src="${esc(imgSrc('media/profile.png'))}" alt="YouMe"><h1>${t.hi}</h1><p><a class="btn" href="#contact">${C[L][0]} →</a></p><div class="body">${md(x(o,'bio'))}${[['education',t.edu],['theses',t.th]].map(([k,l])=>(o[k]||[]).length?`<h2>${l}</h2>`+o[k].map(e=>`<h3>${esc(x(e,'title'))}</h3><p class="m">${esc([e.school,e.years,e.year].filter(Boolean).join(', '))}</p>${md(x(e,'desc'))}${e.file?`<a class="btn" href="${esc(e.file)}" target="_blank" rel="noopener">PDF ↗</a>`:''}`).join(''):'').join('')}</div>`}
+else if(p=='about'){const o=D.about||{};h=`<div class="about"><aside><img class="av" src="${esc(imgSrc('media/profile.png'))}" alt="YouMe"><h1>${t.hi}</h1><p><a class="btn" href="#contact">${C[L][0]} →</a></p></aside><div class="body">${md(x(o,'bio'))}${[['education',t.edu],['theses',t.th]].map(([k,l])=>(o[k]||[]).length?`<h2>${l}</h2>`+o[k].map(e=>`<h3>${esc(x(e,'title'))}</h3><p class="m">${esc([e.school,e.years,e.year].filter(Boolean).join(', '))}</p>${md(x(e,'desc'))}${e.file?`<a class="btn" href="${esc(e.file)}" target="_blank" rel="noopener">PDF ↗</a>`:''}`).join(''):'').join('')}</div></div>`}
 else{h=`<div id="hero">${heroHTML()}</div>`;
 const fav=k=>{const f=items(k).filter(o=>o.home);return f.length?f:items(k)};
 h+='<div class="home-sections">';[['books',items('books'),'books'],['dataviz',fav('dataviz'),'data'],['design',items('design'),'design'],['blog',posts(),'blog']].forEach(([k,l,to])=>{if(l.length)h+=row(k,t[k],l,to)});h+='</div>'}
@@ -138,6 +142,6 @@ onhashchange=e=>{pos[last]=scrollY;last=location.hash;render();scrollTo(0,last.s
 onscroll=()=>{$('top').hidden=scrollY<500};
 history.scrollRestoration='manual';
 const F='https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/';
-const foot=()=>{const S=D.social||{};$('foot').innerHTML=['Amazon','Pinterest','YouTube','Instagram'].map(n=>{const k=n.toLowerCase(),u=S[k];return u?`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}" title="${n}" style="--i:url(${F+k}.svg)"></a>`:''}).join('')+`<a class="mail" href="#contact" aria-label="Contact" title="Contact" style="--i:url(${F.replace('brands','solid')}envelope.svg)"></a>`;};
-Promise.all([...K,'social'].map(k=>fetch('data/'+k+'.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>D[k]=v).catch(()=>{}))).then(()=>{foot();render()});
+const foot=()=>{const S=D.social||{};$('foot').innerHTML=['Amazon','Pinterest','YouTube','Instagram'].map(n=>{const k=n.toLowerCase(),u=S[k];return u?`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}" title="${n}" style="--i:url(${F+k}.svg)"></a>`:''}).join('')+`<a class="mail" href="#contact" aria-label="Contact" title="Contact" style="--i:url(${F.replace('brands','solid')}envelope.svg)"></a>`+`<p class="copy">© ${new Date().getFullYear()} YouMe. All rights reserved.</p>`;};
+Promise.all([...K,'social','settings'].map(k=>fetch('data/'+k+'.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>D[k]=v).catch(()=>{}))).then(()=>{foot();render()});
 </script></body></html>
