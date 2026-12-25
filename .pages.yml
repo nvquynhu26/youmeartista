@@ -55,6 +55,18 @@ content:
   - name: link
     label: Amazon link
     type: string
+  - name: link2_name
+    label: Store 2 · button name
+    type: string
+  - name: link2
+    label: Store 2 · link
+    type: string
+  - name: link3_name
+    label: Store 3 · button name
+    type: string
+  - name: link3
+    label: Store 3 · link
+    type: string
   - name: keywords
     label: Keywords (separate with commas)
     type: string
@@ -108,6 +120,18 @@ content:
   - name: link
     label: Amazon link
     type: string
+  - name: link2_name
+    label: Store 2 · button name
+    type: string
+  - name: link2
+    label: Store 2 · link
+    type: string
+  - name: link3_name
+    label: Store 3 · button name
+    type: string
+  - name: link3
+    label: Store 3 · link
+    type: string
   - name: keywords
     label: Keywords (separate with commas)
     type: string
@@ -160,6 +184,18 @@ content:
     type: rich-text
   - name: link
     label: Amazon link
+    type: string
+  - name: link2_name
+    label: Store 2 · button name
+    type: string
+  - name: link2
+    label: Store 2 · link
+    type: string
+  - name: link3_name
+    label: Store 3 · button name
+    type: string
+  - name: link3
+    label: Store 3 · link
     type: string
   - name: keywords
     label: Keywords (separate with commas)
