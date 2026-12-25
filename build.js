@@ -26,7 +26,7 @@ const url=(l,p)=>SITE+'/'+[l=='en'?'':l,p].filter(Boolean).join('/')+(l=='en'&&!
 for(const pg of pages)for(const [j,l] of LANGS.entries()){
  const o=pg.o,x=(a,k)=>a[k+'_'+l]||a[k+'_en']||a[k]||'';
  let title,text;
- if(o){title=x(o,'title');text=clean(x(o,'desc')||o.body||(o.content_blocks||[]).map(b=>x(b,'text')).join('\n'));title+=' | youmeartista'}
+ if(o){title=x(o,'title');text=clean(x(o,'desc')||o.body||[...(o.content_blocks||[]),...(o.rows||[]).flatMap(w=>w.columns||[])].map(b=>x(b,'text')).join('\n'));title+=' | youmeartista'}
  else if(pg.name){title=pg.name[j]+' | youmeartista';text=DESC[pg.route][j]}
  else{[title,text]=HOME[l]}
  const desc=(text||HOME[l][1]).replace(/\s+/g,' ').slice(0,200);

@@ -67,12 +67,9 @@ footer{flex-wrap:wrap}.copy{width:100%;margin:0;text-align:center;color:#777;fon
 .th.dataviz{aspect-ratio:2/1}.detail .pics img.gallery-main.dataviz{height:auto;aspect-ratio:2/1}
 .cta{margin:20px 0 28px}.cta .btn{background:var(--pink);border-color:var(--pink);color:#000;font-weight:800;font-size:14px;padding:11px 28px}.cta .btn:hover{background:#fff;border-color:#fff;color:#000}
 .dbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-.center{text-align:center}.center .intro{margin-left:auto;margin-right:auto}.ctl.chips{justify-content:center}
-.row.all.list{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),400px));justify-content:center;gap:32px}
-.post{max-width:1100px;margin:auto}.post>h1,.post>.m,.post>.cta,.post>p{text-align:center}.post .lead,.blocks .c1 .rich{max-width:75ch;margin-left:auto;margin-right:auto}
-.blocks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;align-items:start;margin:28px 0}.blocks section{min-width:0}.blocks .c1{grid-column:span 6}.blocks .c2{grid-column:span 3}.blocks .c3{grid-column:span 2}
-.blocks .post-img{margin:0 0 12px}.blocks .post-img img{height:auto;max-height:90vh}
-@media(max-width:700px){.blocks{gap:20px}.blocks section{grid-column:span 6!important}}
+.post,.dbar:has(~ .post){max-width:1080px;margin-left:auto;margin-right:auto}.post>h1{font-size:clamp(28px,3.4vw,48px)}.post .rich{margin-bottom:24px}.post .rich>:first-child{margin-top:0}.post .rich>:last-child{margin-bottom:0}
+.frow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px;margin-bottom:24px;align-items:start}.frow .rich{margin:0}.frow img{display:block;width:100%;height:auto;border-radius:6px}
+@media(max-width:700px){.frow{grid-template-columns:1fr;gap:16px;margin-bottom:16px}}
 </style></head><body>
 <header class="w"><a class="logo" href="#home">youmeartista</a><nav id="nav"></nav><div id="lang"></div></header>
 <main class="w" id="main"></main>
@@ -100,8 +97,10 @@ const plain=s=>md(s).replace(/<[^>]*>/g,' ');
 const arr=k=>Array.isArray(D[k])?D[k]:[];
 const key=s=>String(s||'').trim().toLowerCase();
 const items=k=>arr(k).map((o,i)=>({...o,i,k}));
-const blocks=o=>Array.isArray(o.content_blocks)?o.content_blocks:[];
-const pics=o=>{if(o.k=='blog')return [].concat(o.image||[],o.images||[],...blocks(o).map(b=>b.images||[])).filter(Boolean);let a=[].concat(o.images||[]).filter(Boolean);if(!a.length)a=[].concat(o.image||[],o.gallery||[]).filter(Boolean);if(o.k=='books'||o.k=='journals'||o.k=='notebooks')return a.slice(0,5);if(o.k=='blog')return a.slice(0,3);if(o.k=='design')return [...a,...blocks(o).flatMap(b=>b.images||[])];return a.slice(0,3)};
+const chunk=(a,n)=>a.length?[a.slice(0,n),...chunk(a.slice(n),n)]:[];
+const rows=o=>Array.isArray(o.rows)&&o.rows.length?o.rows:(o.content_blocks||[]).flatMap(b=>[...(Object.keys(b).some(k=>k.startsWith('text')&&b[k])?[{columns:[{...b,type:'Text'}]}]:[]),...chunk([].concat(b.images||[]),3).map(g=>({columns:g.map(image=>({type:'Image',image}))}))]);
+const rowImgs=o=>rows(o).flatMap(w=>(w.columns||[]).filter(c=>c.type!='Text'&&c.image).map(c=>c.image));
+const pics=o=>{if(o.k=='blog')return [].concat(o.image||[],o.images||[],...rowImgs(o)).filter(Boolean);let a=[].concat(o.images||[]).filter(Boolean);if(!a.length)a=[].concat(o.image||[],o.gallery||[]).filter(Boolean);if(o.k=='books'||o.k=='journals'||o.k=='notebooks')return a.slice(0,5);if(o.k=='blog')return a.slice(0,3);if(o.k=='design')return [...a,...rowImgs(o)];return a.slice(0,3)};
 const meta=o=>[o.date,o.category].filter(Boolean).join(', ');
 const card=o=>`<a href="#item/${o.k}/${o.i}">${pics(o)[0]?`<img class="th ${o.k}" src="${esc(imgSrc(pics(o)[0]))}" alt="${esc(x(o,'title'))}" loading="lazy">`:'<div class="th"></div>'}<h3>${esc(x(o,'title'))}</h3><p class="m clamp">${o.k=='blog'?esc(meta(o)):plain(x(o,'desc'))}</p></a>`;
 function row(id,label,list,more){const t=T[L],a=open[id],tall=/^(books|journals|notebooks)/.test(id);
@@ -111,10 +110,9 @@ const names=Object.keys(g).filter(Boolean);let h=names.map((n,j)=>row(k+j,g[n][0
 if(g[''])h+=row(k+'x',T[L].one,g['']);return `<section id="s-${k}"><h2>${T[L][k]}</h2>${h||`<p class="m">${T[L].none}</p>`}</section>`}
 const posts=()=>items('blog').sort((a,b)=>String(b.date||'').localeCompare(a.date||''));
 function gallery(o){const images=pics(o);if(!images.length)return '<div class="pics"></div>';return `<div class="pics"><img class="gallery-main ${o.k}" id="gallery-main" src="${esc(imgSrc(images[0]))}" alt="${esc(x(o,'title'))}">${images.length>1?`<div class="gallery-thumbs" aria-label="Image gallery">${images.map((p,j)=>`<button class="gallery-thumb" type="button" data-gallery="${j}" aria-label="Show image ${j+1}" aria-pressed="${j==0}"><img src="${esc(imgSrc(p))}" alt=""></button>`).join('')}</div>`:''}</div>`}
-const postBlocks=o=>{const list=blocks(o);if(!list.length)return '';return `<div class="blocks">${list.map(b=>{const im=[].concat(b.images||[]).filter(Boolean),tx=x(b,'text'),pic=im.length?`<div class="post-img">${im.map(p=>`<img src="${esc(p)}" alt="${esc(x(o,'title'))}" loading="lazy">`).join('')}</div>`:'',txt=tx?`<div class="rich">${md(tx)}</div>`:'';return `<section class="c${parseInt(b.width)||1}">${String(b.photo||'').startsWith('Above')?pic+txt:txt+pic}</section>`}).join('')}</div>`};
-function blogGallery(o){let images=[].concat(o.images||[]);if(!images.length&&!blocks(o).length&&o.image)images=[o.image];return images.length?`<div class="blog-gallery">${images.map((p,j)=>`<img src="${esc(imgSrc(p))}" alt="${esc(o.title||'Blog image')} ${j+1}" loading="lazy">`).join('')}</div>`:''}
-function designContent(o){const d=x(o,'desc'),head=d?`<div class="rich lead">${md(d)}</div>`:'';if(blocks(o).length)return head+postBlocks(o);
-return head+`<div class="blocks">${pics(o).map(p=>`<section class="c2"><div class="post-img"><img src="${esc(p)}" alt="${esc(x(o,'title'))}" loading="lazy"></div></section>`).join('')}</div>`}
+const postBlocks=o=>rows(o).map(w=>{const c=(w.columns||[]).slice(0,3);return c.length?`<div class="frow" style="--n:${c.length}">${c.map(c=>{const img=c.type=='Image'||(!c.type&&c.image);return `<div class="cell">${img?(c.image?`<img src="${esc(c.image)}" alt="${esc(x(o,'title'))}" loading="lazy">`:''):`<div class="rich">${md(x(c,'text'))}</div>`}</div>`}).join('')}</div>`:''}).join('');
+function blogGallery(o){let images=[].concat(o.images||[]);if(!images.length&&!rows(o).length&&o.image)images=[o.image];return images.length?`<div class="blog-gallery">${images.map((p,j)=>`<img src="${esc(imgSrc(p))}" alt="${esc(o.title||'Blog image')} ${j+1}" loading="lazy">`).join('')}</div>`:''}
+function designContent(o){const d=x(o,'desc'),head=d?`<div class="rich">${md(d)}</div>`:'';return head+(rows(o).length?postBlocks(o):chunk(pics(o),3).map(g=>`<div class="frow" style="--n:${g.length}">${g.map(p=>`<div class="cell"><img src="${esc(p)}" alt="${esc(x(o,'title'))}" loading="lazy"></div>`).join('')}</div>`).join(''))}
 function order(k){if(k=='blog')return posts();const l=items(k);if(!['books','journals','notebooks'].includes(k))return l;
 const g={};l.forEach(o=>(g[key(o.series)]=g[key(o.series)]||[]).push(o));
 return [...Object.keys(g).filter(Boolean).flatMap(n=>g[n].sort((a,b)=>(+a.number||99)-(+b.number||99))),...(g['']||[])]}
@@ -133,9 +131,9 @@ let h;
 if(p=='contact'){const c=C[L],k=(D.about||{}).contact_key;h=`<h1>${c[0]}</h1><p class="intro">${INTRO[L]}</p>${k?`<form class="contact"><input name="name" placeholder="${c[1]}" aria-label="${c[1]}" required><input name="email" type="email" placeholder="${c[2]}" aria-label="${c[2]}" required><textarea name="message" rows="6" placeholder="${c[3]}" aria-label="${c[3]}" required></textarea><input type="checkbox" name="botcheck" tabindex="-1" style="display:none"><button class="btn">${c[4]}</button><p id="sent" role="status"></p></form>`:`<p class="m">${t.none}</p>`}`}
 else if(p=='item')h=detail(a,+b);
 else if(p=='books')h=`<h1>${t.books}</h1>${sub('books')}<div class="ctl">${['books','journals','notebooks'].map(k=>`<button data-jump="${k}">${t[k]}</button>`).join('')}</div>`+['books','journals','notebooks'].map(shelf).join('');
-else if(p=='data'||p=='design'){const k=p=='data'?'dataviz':'design';h=`<div class="center"><h1>${t[k]}</h1>${sub(p)}</div><div class="row wide all list">${items(k).map(card).join('')}</div>`}
+else if(p=='data'||p=='design'){const k=p=='data'?'dataviz':'design';h=`<h1>${t[k]}</h1>${sub(p)}<div class="row wide all">${items(k).map(card).join('')}</div>`}
 else if(p=='blog'){const c=a?decodeURIComponent(a):'',cs={};posts().forEach(o=>{if(key(o.category))cs[key(o.category)]=o.category.trim()});
-h=`<div class="center"><h1>Blog</h1>${sub('blog')}</div><div class="ctl chips" style="flex-wrap:wrap;margin-bottom:24px">${[['',t.any],...Object.entries(cs)].map(([k,v])=>`<a href="#blog${k?'/'+encodeURIComponent(k):''}" style="${k==c?'border-color:var(--pink);color:var(--pink)':''}">${esc(v)}</a>`).join('')}</div><div class="row wide all list">${posts().filter(o=>!c||key(o.category)==c).map(card).join('')||`<p class="m">${t.none}</p>`}</div>`}
+h=`<h1>Blog</h1>${sub('blog')}<div class="ctl" style="flex-wrap:wrap;margin-bottom:24px">${[['',t.any],...Object.entries(cs)].map(([k,v])=>`<a href="#blog${k?'/'+encodeURIComponent(k):''}" style="${k==c?'border-color:var(--pink);color:var(--pink)':''}">${esc(v)}</a>`).join('')}</div><div class="row wide all">${posts().filter(o=>!c||key(o.category)==c).map(card).join('')||`<p class="m">${t.none}</p>`}</div>`}
 else if(p=='about'){const o=D.about||{};h=`<div class="about"><aside><img class="av" src="${esc(imgSrc('media/profile.png'))}" alt="YouMe"><h1>${t.hi}</h1><p><a class="btn" href="#contact">${C[L][0]} →</a></p></aside><div class="body">${md(x(o,'bio'))}${[['education',t.edu],['theses',t.th]].map(([k,l])=>(o[k]||[]).length?`<h2>${l}</h2>`+o[k].map(e=>`<h3>${esc(x(e,'title'))}</h3><p class="m">${esc([e.school,e.years,e.year].filter(Boolean).join(', '))}</p>${md(x(e,'desc'))}${e.file?`<a class="btn" href="${esc(e.file)}" target="_blank" rel="noopener">PDF ↗</a>`:''}`).join(''):'').join('')}</div></div>`}
 else{h=`<div id="hero">${heroHTML()}</div>`;
 const fav=k=>{const f=items(k).filter(o=>o.home);return f.length?f:items(k)};
