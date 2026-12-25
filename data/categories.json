@@ -1,11 +1,8 @@
 [
- {
-  "name": "Language learning"
- },
- {
-  "name": "Design study"
- },
- {
-  "name": "Data visualization"
- }
+  {
+    "name": "Data visualization"
+  },
+  {
+    "name": "Book making"
+  }
 ]
