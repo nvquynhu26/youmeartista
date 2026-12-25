@@ -67,13 +67,21 @@ footer{flex-wrap:wrap}.copy{width:100%;margin:0;text-align:center;color:#777;fon
 .th.dataviz{aspect-ratio:2/1}.detail .pics img.gallery-main.dataviz{height:auto;aspect-ratio:2/1}
 .cta{margin:20px 0 28px}.cta .btn{background:var(--pink);border-color:var(--pink);color:#000;font-weight:800;font-size:14px;padding:11px 28px}.cta .btn:hover{background:#fff;border-color:#fff;color:#000}
 .dbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-.post,.dbar:has(~ .post){max-width:1080px;margin-left:auto;margin-right:auto}.post>h1{font-size:clamp(28px,3.4vw,48px)}.post .rich{margin-bottom:24px}.post .rich>:first-child{margin-top:0}.post .rich>:last-child{margin-bottom:0}
+.post,.dbar:has(~ .post){max-width:1100px;margin-left:0;margin-right:0}.post>h1{font-size:clamp(28px,3.4vw,48px)}.post .rich{margin-bottom:24px}.post .rich>:first-child{margin-top:0}.post .rich>:last-child{margin-bottom:0}
 .frow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px;margin-bottom:24px;align-items:start}.frow .rich{margin:0}.frow img{display:block;width:100%;height:auto;border-radius:6px}
 @media(max-width:700px){.frow{grid-template-columns:1fr;gap:16px;margin-bottom:16px}}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
+.tags{margin:18px 0}.tags button{border:1px solid #444;border-radius:99px;padding:5px 13px;margin:0 6px 8px 0;font-size:12px;color:var(--gold)}.tags button:hover{border-color:var(--pink);color:var(--pink)}
+#drawer{position:fixed;inset:0;z-index:30}#drawer[hidden]{display:none}.shade{position:absolute;inset:0;background:#000a}
+#drawer aside{position:absolute;top:0;right:0;bottom:0;width:min(400px,90vw);overflow-y:auto;background:#0d0d0d;border-left:1px solid var(--line);padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px)}
+#drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border:0;gap:12px;color:var(--pink)}#drawer header button{font-size:16px;width:36px;height:36px;border:1px solid #444;border-radius:50%;flex:none}
+#drawer a{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:13px;font-weight:500}#drawer a img{width:72px;height:72px;object-fit:contain;background:#000;border-radius:6px}#drawer small{display:block;color:var(--mute);font-weight:300}
 </style></head><body>
 <header class="w"><a class="logo" href="#home">youmeartista</a><nav id="nav"></nav><div id="lang"></div></header>
 <main class="w" id="main"></main>
 <footer class="w" id="foot"></footer>
+<div id="drawer" hidden></div>
 <button id="top" aria-label="Back to top" hidden>↑</button>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script>
@@ -116,8 +124,20 @@ function designContent(o){const d=x(o,'desc'),head=d?`<div class="rich">${md(d)}
 function order(k){if(k=='blog')return posts();const l=items(k);if(!['books','journals','notebooks'].includes(k))return l;
 const g={};l.forEach(o=>(g[key(o.series)]=g[key(o.series)]||[]).push(o));
 return [...Object.keys(g).filter(Boolean).flatMap(n=>g[n].sort((a,b)=>(+a.number||99)-(+b.number||99))),...(g['']||[])]}
+const kws=o=>String(o.keywords||'').split(/[,，#]/).map(w=>w.trim()).filter(Boolean);
+const tags=o=>`<div class="tags">${kws(o).map(w=>`<button type="button" data-kw="${esc(w)}">${esc(w)}</button>`).join('')}</div>`;
+const store={get:k=>{try{return sessionStorage.getItem(k)||''}catch{return ''}},set:(k,v)=>{try{v?sessionStorage.setItem(k,v):sessionStorage.removeItem(k)}catch{}}};
+function openKw(q){const n=q.toLowerCase(),hit=['books','journals','notebooks','dataviz','design','blog'].flatMap(items).filter(o=>kws(o).some(w=>{w=w.toLowerCase();return w==n||(Math.min(w.length,n.length)>3&&(w.includes(n)||n.includes(w)))})&&'item/'+o.k+'/'+o.i!=route());
+$('drawer').innerHTML=`<div class="shade" data-close></div><aside role="dialog" aria-label="${esc(q)}"><header><b>#${esc(q)}</b><button type="button" data-close aria-label="Close">✕</button></header>${hit.map(o=>`<a href="#item/${o.k}/${o.i}" data-from="${esc(q)}">${pics(o)[0]?`<img src="${esc(imgSrc(pics(o)[0]))}" alt="">`:'<span></span>'}<div>${esc(x(o,'title'))}<small>${esc(T[L][o.k])}</small></div></a>`).join('')||`<p class="m">${L=='ko'?'아직 다른 관련 글이 없습니다.':L=='vi'?'Chưa có bài nào khác.':'No other related work yet.'}</p>`}</aside>`;$('drawer').hidden=false;document.body.style.overflow='hidden'}
+const closeKw=()=>{$('drawer').hidden=true;document.body.style.overflow=''};
+const reopen=()=>{if(store.get('reopen')){const q=store.get('kw');store.set('reopen');store.set('kw');if(q)openKw(q)}};
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-close]'))return closeKw();const c=t.closest('[data-kw]');if(c)return openKw(c.dataset.kw);
+const a=t.closest('a');if(a){store.set('kw',a.dataset.from||'');if(a.dataset.from){closeKw();if(a.getAttribute('href')==location.hash)e.preventDefault()}}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeKw()});
+['contextmenu','dragstart'].forEach(v=>document.addEventListener(v,e=>{if(e.target.closest&&e.target.closest('img'))e.preventDefault()}));
 function detail(k,i){const t=T[L],o=items(k)[i];if(!o)return `<p>${t.none}</p>`;const seq=order(k),nx=seq[(seq.findIndex(a=>a.i==i)+1)%seq.length];
-const back=`<div class="dbar"><button class="btn" data-back>← ${t.back}</button>${seq.length>1?`<button class="btn" data-next="item/${k}/${nx.i}">${L=='ko'?'다음':L=='vi'?'Tiếp':'Next'} →</button>`:''}</div>`;if(k=='blog')return `${back}<article class="post blog-body"><h1>${esc(x(o,'title'))}</h1><p class="m">${esc(meta(o))}</p>${blogGallery(o)}${md(x(o,'body'))}${postBlocks(o)}<div class="tags">${String(o.keywords||'').split(',').map(k=>k.trim()).filter(Boolean).map(k=>`<span>${esc(k)}</span>`).join('')}</div></article>`;if(k=='design'){const link=o.link?`<p><a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener">${t.visit} ↗</a></p>`:'';return `${back}<article class="post"><h1>${esc(x(o,'title'))}</h1>${link}${designContent(o)}</article>`;}const set=o.series&&o.number?['books','journals','notebooks'].filter(a=>a!=k).flatMap(items).filter(a=>key(a.series)==key(o.series)&&a.number==o.number):[];const link=o.link?`<p class="cta"><a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener">${k=='dataviz'?t.visit:t.buy} ↗</a></p>`:'';return `${back}<div class="detail ${k}">${gallery(o)}<div><h1>${esc(x(o,'title'))}</h1>${k=='dataviz'?link:''}${o.series?`<p class="m">${esc(o.series)}${o.number?', Book '+esc(o.number):''}</p>`:''}${k!='dataviz'?link:''}<div class="rich">${md(x(o,'desc'))}</div><div class="tags">${String(o.keywords||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('')}</div>${set.length?`<h2>${t.set}</h2><div class="row tall" style="margin-top:12px">${set.map(card).join('')}</div>`:''}</div></div>`}
+const back=`<div class="dbar"><button class="btn" data-back>← ${t.back}${store.get('kw')?' · #'+esc(store.get('kw')):''}</button>${seq.length>1?`<button class="btn" data-next="item/${k}/${nx.i}">${L=='ko'?'다음':L=='vi'?'Tiếp':'Next'} →</button>`:''}</div>`;if(k=='blog')return `${back}<article class="post blog-body"><h1>${esc(x(o,'title'))}</h1><p class="m">${esc(meta(o))}</p>${blogGallery(o)}${md(x(o,'body'))}${postBlocks(o)}${tags(o)}</article>`;if(k=='design'){const link=o.link?`<p><a class="btn" href="${esc(o.link)}" target="_blank" rel="noopener">${t.visit} ↗</a></p>`:'';return `${back}<article class="post"><h1>${esc(x(o,'title'))}</h1>${link}${designContent(o)}${tags(o)}</article>`;}const set=o.series&&o.number?['books','journals','notebooks'].filter(a=>a!=k).flatMap(items).filter(a=>key(a.series)==key(o.series)&&a.number==o.number):[];const shops=k=='dataviz'?[[o.link,t.visit]]:[[o.link,t.buy],[o.link2,o.link2_name||'Store 2'],[o.link3,o.link3_name||'Store 3']];
+const link=shops.some(a=>a[0])?`<p class="cta">${shops.filter(a=>a[0]).map(([u,n])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</p>`:'';return `${back}<div class="detail ${k}">${gallery(o)}<div><h1>${esc(x(o,'title'))}</h1>${k=='dataviz'?link:''}${o.series?`<p class="m">${esc(o.series)}${o.number?', Book '+esc(o.number):''}</p>`:''}${k!='dataviz'?link:''}<div class="rich">${md(x(o,'desc'))}</div>${tags(o)}${set.length?`<h2>${t.set}</h2><div class="row tall" style="margin-top:12px">${set.map(card).join('')}</div>`:''}</div></div>`}
 const featured=()=>{const f=['books','journals','notebooks'].flatMap(items).filter(o=>o.home);return f.length?f:['books','journals'].flatMap(k=>items(k).slice(0,1))};
 function heroHTML(){const top=featured(),n=top.length;if(!n)return '';const o=top[((slide%n)+n)%n],src=pics(o)[0];
 return `<div class="hero"><div class="htxt"><div class="grow"><h1>${esc(x(o,'title'))}</h1><p class="m clamp">${plain(x(o,'desc'))}</p></div><div class="ctl"><a href="#item/${o.k}/${o.i}" aria-label="Open">→</a>${n>1?`<button data-slide="-1" aria-label="Previous">‹</button><button data-slide="1" aria-label="Next">›</button>`:''}</div></div>${src?`<a class="shot" href="#item/${o.k}/${o.i}"><img src="${esc(src)}" alt="${esc(x(o,'title'))}"></a>`:''}</div>`}
@@ -146,17 +166,17 @@ else if(d.go){const r=$('r-'+d.r);r.scrollBy({left:d.go*r.clientWidth*.85,behavi
 else if(d.slide)turn(+d.slide)
 else if(d.jump)$('s-'+d.jump).scrollIntoView({behavior:'smooth'});
 else if(d.next)location.replace('#'+d.next)
-else if('back' in d){history.length>1?history.back():location.hash='home'}
+else if('back' in d){closeKw();if(store.get('kw'))store.set('reopen','1');history.length>1?history.back():location.hash='home'}
 else if(b.id=='top')scrollTo({top:0,behavior:'smooth'})});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('.contact'))return;e.preventDefault();const b=f.querySelector('button'),c=C[L];b.disabled=true;
 try{const d=Object.fromEntries(new FormData(f));d.access_key=D.about.contact_key.trim();d.subject='youmeartista.com: '+d.name;
 const j=await(await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})).json();
 if(!j.success)throw 0;f.reset();$('sent').textContent=c[5]}catch{$('sent').textContent=c[6]}b.disabled=false});
 const pos={};let last=location.hash;
-onhashchange=e=>{pos[last]=scrollY;last=location.hash;render();scrollTo(0,last.startsWith('#item')?0:pos[last]||0)};
+onhashchange=e=>{pos[last]=scrollY;last=location.hash;render();scrollTo(0,last.startsWith('#item')?0:pos[last]||0);closeKw();reopen()};
 onscroll=()=>{$('top').hidden=scrollY<500};
 history.scrollRestoration='manual';
 const F='https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/';
 const foot=()=>{const S=D.social||{};$('foot').innerHTML=['Amazon','Pinterest','YouTube','Instagram'].map(n=>{const k=n.toLowerCase(),u=S[k];return u?`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}" title="${n}" style="--i:url(${F+k}.svg)"></a>`:''}).join('')+`<a class="mail" href="#contact" aria-label="Contact" title="Contact" style="--i:url(${F.replace('brands','solid')}envelope.svg)"></a>`+`<p class="copy">© ${new Date().getFullYear()} YouMe. All rights reserved.</p>`;};
-Promise.all([...K,'social','settings'].map(k=>fetch('data/'+k+'.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>D[k]=v).catch(()=>{}))).then(()=>{foot();render()});
+Promise.all([...K,'social','settings'].map(k=>fetch('data/'+k+'.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>D[k]=v).catch(()=>{}))).then(()=>{foot();render();reopen()});
 </script></body></html>
