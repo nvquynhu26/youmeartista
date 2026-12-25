@@ -1,28 +1,15 @@
 [
   {
     "home": true,
-    "title_en": "Van Gogh Gram",
-    "title_ko": "반고흐 그램",
+    "title_en": "SeoulTech Academic Universe",
     "images": [
-      "media/Vangogh_gram.jpg"
+      "media/Seoultech.png"
     ],
-    "desc_en": "### **Explore Vincent van Gogh’s iconic artworks and decode his complex psychology through the lens of color theory in this interactive digital exhibition.**\n\nDiscover the mind behind the brushstrokes. **Van Gogh Color Psychology** is an interactive digital art project exploring **Vincent van Gogh’s most iconic artworks** and analyzing his **emotional and psychological journey through color**. From the serene blues of *The Starry Night* to the turbulent yellows of his Arles period, this web experience combines **art history**, **color theory**, and **visual storytelling** to reveal how Van Gogh transformed inner turmoil into timeless masterpieces.",
-    "desc_ko": "### **빈센트 반 고흐의 대표작과 그가 사용한 색채를 통해 화가의 내면 심리를 깊이 있게 분석하는 인터랙티브 디지털 전시 웹사이트입니다.**\n\n붓질 속에 숨겨진 거장의 내면을 만나보세요. 본 프로젝트는 **빈센트 반 고흐의 주요 작품**을 소개하고, 그가 선택한 **색채를 중심으로 화가의 심리 변화**를 분석한 인터랙티브 웹 전시입니다. 아를 시기의 강렬한 노란색부터 &lt;별이 빛나는 밤&gt;의 깊은 푸른색까지, **색채 심리학**과 **미술사적 시각**을 결합하여 고흐가 감정의 파동을 어떻게 불멸의 걸작으로 승화시켰는지 한눈에 경험할 수 있습니다.",
-    "desc_vi": "### **Khám phá các tác phẩm kinh điển của Vincent van Gogh và giải mã thế giới nội tâm, tâm lý học đằng sau cách ông sử dụng màu sắc tại triển lãm số tương tác này.**\n\nĐằng sau mỗi nét vẽ của **Vincent van Gogh** là một câu chuyện tâm lý đầy biến động. Website là dự án triển lãm số tương tác **giới thiệu các tác phẩm tiêu biểu của Van Gogh**, đồng thời **phân tích tâm lý học của họa sĩ thông qua cách ông sử dụng màu sắc**. Từ sắc xanh u sầu trong *Đêm đầy sao* đến sắc vàng rực rỡ nhưng đầy giằng xé ở thời kỳ Arles, dự án kết hợp **lịch sử mỹ thuật** và **tâm lý học màu sắc** để giúp người xem hiểu sâu hơn cách Van Gogh chuyển hóa nội tâm thành nghệ thuật bất hủ.",
-    "link": "https://youme-vangogh.pages.dev/",
-    "keywords": "Vincent van Gogh artworks, Van Gogh color psychology, color theory in art, interactive digital exhibition, art history analysis"
-  },
-  {
-    "home": true,
-    "title_en": "Global Life Expectancy",
-    "images": [
-      "media/Life_expectancy.jpg"
-    ],
-    "desc_en": "### **Explore global life expectancy, birth rates, and death rates through an interactive data visualization web app uncovering worldwide demographic trends.**\n\nTurn complex global numbers into clear visual stories. This interactive **data visualization web project** explores **global life expectancy**, **birth rates**, and **death rates** across countries and regions. By combining **demographic statistics** with clean, intuitive visual design, the platform helps users quickly identify population growth patterns, healthcare shifts, and aging trends around the world.",
-    "desc_ko": "### **전 세계 기대수명, 출생률, 사망률 데이터를 한눈에 탐색하고 인구 통계적 변화를 분석하는 인터랙티브 데이터 시각화 웹 프로젝트입니다.**\n\n복잡한 전 세계 인구 데이터를 직관적인 시각적 스토리로 풀어냅니다. 본 웹사이트는 각국의 **기대수명(평균 수명)**, **출생률**, **사망률**을 비교·분석할 수 있는 **인터랙티브 데이터 시각화 프로젝트**입니다. 깔끔한 UI와 명확한 정보 디자인을 통해 국가별 인구 구조 변화, 고령화 추세, 보건 환경의 흐름을 손쉽게 파악할 수 있습니다.",
-    "desc_vi": "### **Khám phá dữ liệu tuổi thọ trung bình, tỷ lệ sinh và tỷ lệ tử trên toàn thế giới qua website trực quan hóa dữ liệu tương tác, dễ hiểu và trực quan.**\n\nBiến những con số thống kê khô khan thành bức tranh trực quan về nhân loại. Đây là dự án web **trực quan hóa dữ liệu tương tác (Data Visualization)** tập trung phân tích **tuổi thọ trung bình**, **tỷ lệ sinh** và **tỷ lệ tử trên toàn thế giới**. Với thiết kế thông tin mạch lạc, website giúp người xem dễ dàng so sánh sự chênh lệch giữa các quốc gia, nhận diện xu hướng già hóa dân số và biến động nhân khẩu học toàn cầu.",
-    "link": "https://youme-life.pages.dev/",
-    "keywords": "global life expectancy, birth and death rates, interactive data visualization, world demographic trends, population statistics map"
+    "desc_en": "### **Explore SeoulTech Academic Universe - an interactive 3D data visualization web project mapping university theses, research topics, and academic networks.**\n\nNavigate academia like a cosmos. **SeoulTech Academic Universe** is an interactive **data visualization web project** that transforms university thesis data and research records into an explorable visual universe. By mapping **academic networks**, research clusters, and thematic connections, this platform offers students, researchers, and visitors an intuitive way to discover how knowledge connects across disciplines at SeoulTech.",
+    "desc_ko": "### **서울과학기술대학교의 논문 데이터와 연구 네트워크를 우주처럼 탐색하는 인터랙티브 학술 데이터 시각화 웹 프로젝트입니다.**\n\n학문의 세계를 하나의 우주처럼 탐험해 보세요. **SeoulTech Academic Universe**는 대학 내 학위 논문 데이터와 연구 주제를 시각적으로 연결한 **인터랙티브 데이터 시각화 웹 프로젝트**입니다. 복잡한 **학술 네트워크**와 연구 분야 간의 연관성을 직관적인 인터페이스로 구현하여, 학생과 연구자들이 지식의 흐름과 융합을 한눈에 파악할 수 있도록 돕습니다.",
+    "desc_vi": "### **Khám phá SeoulTech Academic Universe – website trực quan hóa dữ liệu tương tác mô phỏng mạng lưới luận văn, chủ đề nghiên cứu và tri thức học thuật như một vũ trụ.**\n\nBiến kho dữ liệu học thuật thành một vũ trụ trực quan sống động. **SeoulTech Academic Universe** là dự án web **trực quan hóa dữ liệu tương tác** tái hiện hệ thống luận văn và các chủ đề nghiên cứu tại SeoulTech dưới dạng một **mạng lưới học thuật**. Với cách tiếp cận thị giác hiện đại, website giúp sinh viên và nhà nghiên cứu dễ dàng khám phá sự giao thoa giữa các lĩnh vực và bức tranh tổng thể của tri thức.",
+    "link": "https://youme-universe.pages.dev/",
+    "keywords": "SeoulTech Academic Universe, academic network visualization, interactive thesis data, university research map, 3D data visualization"
   },
   {
     "home": true,
@@ -38,14 +25,27 @@
   },
   {
     "home": true,
-    "title_en": "SeoulTech Academic Universe",
+    "title_en": "Global Life Expectancy",
     "images": [
-      "media/Seoultech.png"
+      "media/Life_expectancy.jpg"
     ],
-    "desc_en": "### **Explore SeoulTech Academic Universe - an interactive 3D data visualization web project mapping university theses, research topics, and academic networks.**\n\nNavigate academia like a cosmos. **SeoulTech Academic Universe** is an interactive **data visualization web project** that transforms university thesis data and research records into an explorable visual universe. By mapping **academic networks**, research clusters, and thematic connections, this platform offers students, researchers, and visitors an intuitive way to discover how knowledge connects across disciplines at SeoulTech.",
-    "desc_ko": "### **서울과학기술대학교의 논문 데이터와 연구 네트워크를 우주처럼 탐색하는 인터랙티브 학술 데이터 시각화 웹 프로젝트입니다.**\n\n학문의 세계를 하나의 우주처럼 탐험해 보세요. **SeoulTech Academic Universe**는 대학 내 학위 논문 데이터와 연구 주제를 시각적으로 연결한 **인터랙티브 데이터 시각화 웹 프로젝트**입니다. 복잡한 **학술 네트워크**와 연구 분야 간의 연관성을 직관적인 인터페이스로 구현하여, 학생과 연구자들이 지식의 흐름과 융합을 한눈에 파악할 수 있도록 돕습니다.",
-    "desc_vi": "### **Khám phá SeoulTech Academic Universe – website trực quan hóa dữ liệu tương tác mô phỏng mạng lưới luận văn, chủ đề nghiên cứu và tri thức học thuật như một vũ trụ.**\n\nBiến kho dữ liệu học thuật thành một vũ trụ trực quan sống động. **SeoulTech Academic Universe** là dự án web **trực quan hóa dữ liệu tương tác** tái hiện hệ thống luận văn và các chủ đề nghiên cứu tại SeoulTech dưới dạng một **mạng lưới học thuật**. Với cách tiếp cận thị giác hiện đại, website giúp sinh viên và nhà nghiên cứu dễ dàng khám phá sự giao thoa giữa các lĩnh vực và bức tranh tổng thể của tri thức.",
-    "link": "https://youme-universe.pages.dev/",
-    "keywords": "SeoulTech Academic Universe, academic network visualization, interactive thesis data, university research map, 3D data visualization"
+    "desc_en": "### **Explore global life expectancy, birth rates, and death rates through an interactive data visualization web app uncovering worldwide demographic trends.**\n\nTurn complex global numbers into clear visual stories. This interactive **data visualization web project** explores **global life expectancy**, **birth rates**, and **death rates** across countries and regions. By combining **demographic statistics** with clean, intuitive visual design, the platform helps users quickly identify population growth patterns, healthcare shifts, and aging trends around the world.",
+    "desc_ko": "### **전 세계 기대수명, 출생률, 사망률 데이터를 한눈에 탐색하고 인구 통계적 변화를 분석하는 인터랙티브 데이터 시각화 웹 프로젝트입니다.**\n\n복잡한 전 세계 인구 데이터를 직관적인 시각적 스토리로 풀어냅니다. 본 웹사이트는 각국의 **기대수명(평균 수명)**, **출생률**, **사망률**을 비교·분석할 수 있는 **인터랙티브 데이터 시각화 프로젝트**입니다. 깔끔한 UI와 명확한 정보 디자인을 통해 국가별 인구 구조 변화, 고령화 추세, 보건 환경의 흐름을 손쉽게 파악할 수 있습니다.",
+    "desc_vi": "### **Khám phá dữ liệu tuổi thọ trung bình, tỷ lệ sinh và tỷ lệ tử trên toàn thế giới qua website trực quan hóa dữ liệu tương tác, dễ hiểu và trực quan.**\n\nBiến những con số thống kê khô khan thành bức tranh trực quan về nhân loại. Đây là dự án web **trực quan hóa dữ liệu tương tác (Data Visualization)** tập trung phân tích **tuổi thọ trung bình**, **tỷ lệ sinh** và **tỷ lệ tử trên toàn thế giới**. Với thiết kế thông tin mạch lạc, website giúp người xem dễ dàng so sánh sự chênh lệch giữa các quốc gia, nhận diện xu hướng già hóa dân số và biến động nhân khẩu học toàn cầu.",
+    "link": "https://youme-life.pages.dev/",
+    "keywords": "global life expectancy, birth and death rates, interactive data visualization, world demographic trends, population statistics map"
+  },
+  {
+    "home": true,
+    "title_en": "Van Gogh Gram",
+    "title_ko": "반고흐 그램",
+    "images": [
+      "media/Vangogh_gram.jpg"
+    ],
+    "desc_en": "### **Explore Vincent van Gogh’s iconic artworks and decode his complex psychology through the lens of color theory in this interactive digital exhibition.**\n\nDiscover the mind behind the brushstrokes. **Van Gogh Color Psychology** is an interactive digital art project exploring **Vincent van Gogh’s most iconic artworks** and analyzing his **emotional and psychological journey through color**. From the serene blues of *The Starry Night* to the turbulent yellows of his Arles period, this web experience combines **art history**, **color theory**, and **visual storytelling** to reveal how Van Gogh transformed inner turmoil into timeless masterpieces.",
+    "desc_ko": "### **빈센트 반 고흐의 대표작과 그가 사용한 색채를 통해 화가의 내면 심리를 깊이 있게 분석하는 인터랙티브 디지털 전시 웹사이트입니다.**\n\n붓질 속에 숨겨진 거장의 내면을 만나보세요. 본 프로젝트는 **빈센트 반 고흐의 주요 작품**을 소개하고, 그가 선택한 **색채를 중심으로 화가의 심리 변화**를 분석한 인터랙티브 웹 전시입니다. 아를 시기의 강렬한 노란색부터 &lt;별이 빛나는 밤&gt;의 깊은 푸른색까지, **색채 심리학**과 **미술사적 시각**을 결합하여 고흐가 감정의 파동을 어떻게 불멸의 걸작으로 승화시켰는지 한눈에 경험할 수 있습니다.",
+    "desc_vi": "### **Khám phá các tác phẩm kinh điển của Vincent van Gogh và giải mã thế giới nội tâm, tâm lý học đằng sau cách ông sử dụng màu sắc tại triển lãm số tương tác này.**\n\nĐằng sau mỗi nét vẽ của **Vincent van Gogh** là một câu chuyện tâm lý đầy biến động. Website là dự án triển lãm số tương tác **giới thiệu các tác phẩm tiêu biểu của Van Gogh**, đồng thời **phân tích tâm lý học của họa sĩ thông qua cách ông sử dụng màu sắc**. Từ sắc xanh u sầu trong *Đêm đầy sao* đến sắc vàng rực rỡ nhưng đầy giằng xé ở thời kỳ Arles, dự án kết hợp **lịch sử mỹ thuật** và **tâm lý học màu sắc** để giúp người xem hiểu sâu hơn cách Van Gogh chuyển hóa nội tâm thành nghệ thuật bất hủ.",
+    "link": "https://youme-vangogh.pages.dev/",
+    "keywords": "Vincent van Gogh artworks, Van Gogh color psychology, color theory in art, interactive digital exhibition, art history analysis"
   }
 ]
