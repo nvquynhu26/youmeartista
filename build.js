@@ -42,7 +42,9 @@ ${LANGS.map(a=>`<link rel="alternate" hreflang="${a}" href="${encodeURI(url(a,pg
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 <script>window.LANG='${l}';window.ROUTE='${pg.route}'</script>`;
  const links=pg.route==''||!o?pages.filter(q=>q.o).map(q=>`<li><a href="${url(l,q.path)}">${esc(x(q.o,'title'))}</a></li>`).join(''):'';
- const main=`<h1>${esc(o?x(o,'title'):title)}</h1><p>${esc(text)}</p>${links?`<ul>${links}</ul>`:''}`;
+ const pics=o?[...new Set([].concat(o.images||[],o.image||[],(o.rows||[]).flatMap(w=>(w.columns||[]).map(c=>c.image))).filter(Boolean))]:[];
+ const shots=pics.map((p,n)=>`<img src="${esc(p)}" alt="${esc((x(o,'alt')||x(o,'title'))+(n?' ('+(n+1)+')':''))}" loading="lazy">`).join('');
+ const main=`<h1>${esc(o?x(o,'title'):title)}</h1><p>${esc(text)}</p>${shots}${links?`<ul>${links}</ul>`:''}`;
  const html=tpl.replace('<html lang="en">',`<html lang="${l}">`).replace(/<title>[\s\S]*?<\/title>\s*/,'').replace(/<meta name="description"[^>]*>\s*/,'')
   .replace('<head>',()=>'<head>'+head).replace('<main class="w" id="main"></main>',()=>`<main class="w" id="main">${main}</main>`);
  const dir='dist/'+[l=='en'?'':l,pg.path].filter(Boolean).join('/');
