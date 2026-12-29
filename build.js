@@ -51,7 +51,7 @@ ${LANGS.map(a=>`<link rel="alternate" hreflang="${a}" href="${encodeURI(url(a,pg
  fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(dir+'/index.html',html)}
 fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.flatMap(p=>LANGS.map(l=>`<url><loc>${encodeURI(url(l,p.path))}</loc></url>`)).join('\n')+'\n</urlset>\n');
 if(!VI){const strip=v=>Array.isArray(v)?v.map(strip):v&&typeof v=='object'?Object.fromEntries(Object.entries(v).filter(([k])=>!k.endsWith('_vi')).map(([k,a])=>[k,strip(a)])):v;
- for(const f of fs.readdirSync('dist/data'))if(f.endsWith('.json'))fs.writeFileSync('dist/data/'+f,JSON.stringify(strip(JSON.parse(fs.readFileSync('dist/data/'+f,'utf8')))));
+ for(const f of fs.readdirSync('dist/data'))if(f.endsWith('.json')&&f!='settings.json')fs.writeFileSync('dist/data/'+f,JSON.stringify(strip(JSON.parse(fs.readFileSync('dist/data/'+f,'utf8')))));
  fs.writeFileSync('dist/_redirects','/vi / 302\n/vi/* /:splat 302\n')}
 fs.writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 for(const f of fs.readdirSync('.'))if(/^(google|naver)[\w-]*\.html$/.test(f))fs.copyFileSync(f,'dist/'+f);
