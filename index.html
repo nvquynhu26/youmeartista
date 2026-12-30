@@ -1,5 +1,6 @@
 
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!doctype html><html lang="en"><head><script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},6000)</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>YouMe | youmeartista: books, data visualization, design</title>
 <meta name="description" content="Official website of YouMe (유미, youmeartista): books, guided journals, notebooks, data visualizations, graphic design and a blog.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,7 +84,9 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
 .sort{flex:none;background:#000;color:#fff;border:1px solid #444;border-radius:99px;padding:5px 10px;font:500 12px Montserrat,"Noto Sans KR",sans-serif;cursor:pointer}.sort:hover{border-color:var(--pink)}
 @media(max-width:700px){.subbar{align-items:flex-end;gap:10px}.subbar .intro{font-size:13px;line-height:1.55}.sort{max-width:136px;padding:5px 6px}}
 .btn.soon,.cta .btn.soon,.cta .btn.soon:hover{background:none;border:1px dashed #666;color:var(--mute);cursor:default}
-</style></head><body>
+#loader{display:none}.js #loader{display:grid;position:fixed;inset:0;z-index:100;background:#000;place-content:center;justify-items:center;gap:14px}
+#loader i{width:30px;height:30px;border-radius:50%;border:3px solid #333;border-top-color:var(--pink);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.js.ready #loader{display:none}
+</style></head><body><div id="loader" role="status" aria-label="Loading"><i></i></div>
 <header class="w"><a class="logo" href="#home">youmeartista</a><nav id="nav"></nav><div id="lang"></div></header>
 <main class="w" id="main"></main>
 <footer class="w" id="foot"></footer>
@@ -192,5 +195,5 @@ onscroll=()=>{$('top').hidden=scrollY<500};
 history.scrollRestoration='manual';
 const F='https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/svgs/brands/';
 const foot=()=>{const S=D.social||{};$('foot').innerHTML=['Amazon','Pinterest','YouTube','Instagram'].map(n=>{const k=n.toLowerCase(),u=S[k];return u?`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${n}" title="${n}" style="--i:url(${F+k}.svg)"></a>`:''}).join('')+`<a class="mail" href="#contact" aria-label="Contact" title="Contact" style="--i:url(${F.replace('brands','solid')}envelope.svg)"></a>`+`<p class="copy">© ${new Date().getFullYear()} YouMe. All rights reserved.</p>`;};
-Promise.all([...K,'social','settings'].map(k=>fetch('data/'+k+'.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>D[k]=v).catch(()=>{}))).then(()=>{foot();render();reopen()});
+Promise.all([...K,'social','settings'].map(k=>fetch('data/'+k+'.json',{cache:'no-cache'}).then(r=>r.json()).then(v=>D[k]=v).catch(()=>{}))).then(()=>{foot();render();reopen();document.documentElement.classList.add('ready')});
 </script></body></html>
